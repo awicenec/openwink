@@ -86,7 +86,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     ],
     "./Plugins/WithDynamicSplashTheme",
     [
-      "@howincodes/expo-dynamic-app-icon",
+      "./Plugins/WithDynamicAppIconSafe",
       {
         white: {
           ios: "./assets/icon_crystal_white.png",
