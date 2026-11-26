@@ -1,17 +1,15 @@
-import { ConfigPlugin, withBuildProperties, withProjectBuildGradle } from '@expo/config-plugins';
+import { ConfigPlugin, withProjectBuildGradle } from '@expo/config-plugins';
 
 /**
- * Config plugin to ensure Java 11 compatibility for react-native-bluetooth-classic
- * while allowing Gradle to run on Java 17+
+ * Config plugin to fix react-native-bluetooth-classic BuildConfig generation
+ * and ensure Java 11 compatibility for all Android subprojects
  */
-const withJavaCompilerCompat: ConfigPlugin = (config) => {
-  // Add compileOptions to the root build.gradle to apply to all subprojects
+const withBluetoothClassicCompat: ConfigPlugin = (config) => {
   config = withProjectBuildGradle(config, async (config) => {
-    const buildGradle = config.modResults.contents;
+    let buildGradle = config.modResults.contents;
 
-    // Check if allprojects block already has compileOptions configuration
+    // Fix 1: Add Java compatibility settings to allprojects
     if (!buildGradle.includes('sourceCompatibility JavaVersion.VERSION_11')) {
-      // Insert the compileOptions configuration into the allprojects block
       const allprojectsMatch = buildGradle.match(/allprojects\s*\{([^}]*(?:\{[^}]*\}[^}]*)*)\}/);
       
       if (allprojectsMatch) {
@@ -20,7 +18,7 @@ const withJavaCompilerCompat: ConfigPlugin = (config) => {
         
         const javaCompatConfig = `
   
-  // Configure Java compatibility for react-native-bluetooth-classic
+  // Configure Java compatibility for all subprojects
   afterEvaluate { project ->
     if (project.plugins.hasPlugin('com.android.library') || project.plugins.hasPlugin('com.android.application')) {
       project.android {
@@ -33,14 +31,52 @@ const withJavaCompilerCompat: ConfigPlugin = (config) => {
   }`;
 
         const updatedAllprojects = allprojectsContent.slice(0, repositoriesEnd) + javaCompatConfig + '\n}';
-        config.modResults.contents = buildGradle.replace(allprojectsContent, updatedAllprojects);
+        buildGradle = buildGradle.replace(allprojectsContent, updatedAllprojects);
       }
     }
 
+    // Fix 2: Configure react-native-bluetooth-classic to generate BuildConfig
+    // Add a configuration to handle the library's BuildConfig generation
+    if (!buildGradle.includes('react-native-bluetooth-classic')) {
+      // Add configuration after allprojects block
+      const configBlockForBluetooth = `
+
+// Fix BuildConfig generation for react-native-bluetooth-classic
+gradle.projectsEvaluated {
+  rootProject.allprojects { project ->
+    if (project.name == 'react-native-bluetooth-classic' && project.plugins.hasPlugin('com.android.library')) {
+      project.android {
+        // Ensure BuildConfig is generated for the library
+        buildFeatures {
+          buildConfig true
+        }
+        // Set buildConfigFields to ensure BuildConfig.DEBUG is available
+        buildTypes {
+          debug {
+            buildConfigField "boolean", "DEBUG", "true"
+          }
+          release {
+            buildConfigField "boolean", "DEBUG", "false"
+          }
+        }
+      }
+    }
+  }
+}`;
+      
+      // Insert before 'apply plugin' statements
+      buildGradle = buildGradle.replace(
+        /apply plugin: "expo-root-project"/,
+        configBlockForBluetooth + '\n\napply plugin: "expo-root-project"'
+      );
+    }
+
+    config.modResults.contents = buildGradle;
     return config;
   });
 
   return config;
 };
 
-export default withJavaCompilerCompat;
+export default withBluetoothClassicCompat;
+
