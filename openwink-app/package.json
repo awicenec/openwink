@@ -3,6 +3,7 @@
   "version": "2.2.0",
   "main": "index.ts",
   "scripts": {
+    "postinstall": "patch-package",
     "start": "expo start --dev-client --private-key-path ./keys/private-key.pem",
     "android": "expo start --dev-client --android --private-key-path ./keys/private-key.pem",
     "ios": "expo start --dev-client --ios --private-key-path ./keys/private-key.pem",
@@ -79,6 +80,7 @@
     "@types/react": "^19.3.3",
     "@types/react-native-base64": "^0.2.2",
     "dotenv": "^17.2.2",
+    "patch-package": "^8.0.1",
     "react-native-nitro-modules": "^0.37.2",
     "ts-node": "^10.9.2",
     "typescript": "^6.0.3"
