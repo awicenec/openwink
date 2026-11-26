@@ -109,6 +109,7 @@ export function ModuleSettings() {
 
     await resetModule();
     await unpair();
+    setAutoConnectOn(false);
     setFirmwareVersion("");
 
     AutoConnectStore.disable();
@@ -158,15 +159,16 @@ export function ModuleSettings() {
   }
 
   const forgetModulePairing = async () => {
-    const unpairedOnModule = await unpair();
+    const unpairRequestSent = await unpair();
+    setAutoConnectOn(false);
 
-    if (unpairedOnModule) {
+    if (unpairRequestSent) {
       Toast.show({
         autoHide: true,
         visibilityTime: 8000,
-        type: "success",
-        text1: "Unpair Successful",
-        text2: "OpenWink Module successfully unpaired. Reconnect anytime to pair again.",
+        type: "info",
+        text1: "Unpair Request Sent",
+        text2: "Pairing was removed from the phone. The module does not confirm unpairing; reset it if re-pairing fails.",
       });
     } else {
       Toast.show({
@@ -175,7 +177,7 @@ export function ModuleSettings() {
         type: "info",
         text1: "Removed From Phone Only",
         text2:
-          "Module was not connected and still holds its pairing key. Press the retractor button 20x to reset the module before re-pairing.",
+          "The module could not be contacted and may still hold its pairing key. Press the retractor button 20x to reset it before re-pairing.",
       });
     }
 
@@ -205,7 +207,7 @@ export function ModuleSettings() {
     "To wake the module, press the headlight retractor button." :
     confirmationType === "delete" ?
       "This action is irreversible. All saved settings will be erased." :
-      "Connection information will be forgotten, and pairing must take place again.";
+      "Connection information will be forgotten, auto connect will be disabled, and pairing must take place again.";
   const confirmationHeader = "Are you sure?";
 
 

@@ -5,6 +5,7 @@
 
 #include "BT.h"
 #include "BTCallbacks.h"
+#include "HeadlightIO.h"
 #include "MainFunctions.h"
 #include "Storage.h"
 #include "AuxHandler.h"
@@ -46,16 +47,20 @@ bool checkDebounce = false;
 bool debounceOccurred = false;
 
 void ButtonHandler::setupGPIO() {
+#ifndef OPENWINK_LIGHT_SIMULATOR
   // Outputs for headlight movement
   pinMode(OUT_PIN_LEFT_DOWN, OUTPUT);
   pinMode(OUT_PIN_LEFT_UP, OUTPUT);
   pinMode(OUT_PIN_RIGHT_DOWN, OUTPUT);
   pinMode(OUT_PIN_RIGHT_UP, OUTPUT);
+#endif
   // OEM Wiring inputs to detect initial state of headlights
   pinMode(OEM_BUTTON_INPUT, INPUT);
+#ifndef OPENWINK_LIGHT_SIMULATOR
   // Headlight feedback pins
   pinMode(OEM_HEADLIGHT_STATUS_RIGHT, INPUT);
   pinMode(OEM_HEADLIGHT_STATUS_LEFT, INPUT);
+#endif
 }
 
 // If OEM Button Pressed while custom command is active
@@ -481,7 +486,7 @@ void ButtonHandler::loopButtonHandler() {
 }
 
 void ButtonHandler::loopLeftMonitor() {
-  int headlightStatus = digitalRead(OEM_HEADLIGHT_STATUS_LEFT);
+  int headlightStatus = HeadlightIO::readFeedback(OEM_HEADLIGHT_STATUS_LEFT);
 
   if (headlightStatus == LOW && !leftMoving)
     return;
@@ -501,9 +506,11 @@ void ButtonHandler::loopLeftMonitor() {
       return;
 
     leftMoving = false;
+#ifndef OPENWINK_LIGHT_SIMULATOR
     if (timeToMove <= 1000 && timeToMove >= 450) {
       leftMoveTime = static_cast<int>(timeToMove);
     }
+#endif
     leftTimer = 0;
     // If both left and right have stopped
     if (!rightMoving) {
@@ -516,7 +523,7 @@ void ButtonHandler::loopLeftMonitor() {
 }
 
 void ButtonHandler::loopRightMonitor() {
-  int headlightStatus = digitalRead(OEM_HEADLIGHT_STATUS_RIGHT);
+  int headlightStatus = HeadlightIO::readFeedback(OEM_HEADLIGHT_STATUS_RIGHT);
   if (headlightStatus == LOW && !rightMoving)
     return;
   if (headlightStatus == HIGH && rightMoving)
@@ -534,9 +541,11 @@ void ButtonHandler::loopRightMonitor() {
     if (timeToMove <= 250)
       return;
     rightMoving = false;
+#ifndef OPENWINK_LIGHT_SIMULATOR
     if (timeToMove <= 1000 && timeToMove >= 450) {
       rightMoveTime = static_cast<int>(timeToMove);
     }
+#endif
     rightTimer = 0;
     // If both left and right have stopped
     if (!leftMoving) {

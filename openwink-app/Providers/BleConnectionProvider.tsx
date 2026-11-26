@@ -37,7 +37,7 @@ export type BleConnectionContextType = {
   connectToDevice: (deviceId: string) => Promise<void>;
   disconnect: (showToast?: boolean) => Promise<void>;
   setAutoConnect: (enabled: boolean) => void;
-  unpair: () => Promise<void>;
+  unpair: () => Promise<boolean>;
   updateProfile: () => Promise<void>;
   refreshConnection: () => Promise<void>;
 };
@@ -500,6 +500,7 @@ export const BleConnectionProvider: React.FC<{ children: React.ReactNode }> = ({
 
   // Set auto-connect preference
   const setAutoConnect = useCallback((enabled: boolean) => {
+    autoConnectRef.current = enabled;
     setAutoConnectEnabled(enabled);
     if (!enabled) {
       manager
@@ -516,6 +517,12 @@ export const BleConnectionProvider: React.FC<{ children: React.ReactNode }> = ({
 
   // Unpair from module (forgets device MAC)
   const unpair = useCallback(async () => {
+    setAutoConnect(false);
+    if (scanTimeoutRef.current) {
+      clearTimeout(scanTimeoutRef.current);
+      scanTimeoutRef.current = null;
+    }
+
     // Always remove from app, allows unpair when not connected
     DeviceMACStore.forgetMAC();
     DeviceUUIDStore.forgetUUID();
@@ -524,28 +531,24 @@ export const BleConnectionProvider: React.FC<{ children: React.ReactNode }> = ({
 
     console.log("MAC Erased");
 
+    let requestSent = false;
     if (device !== null) {
       try {
         await device.writeCharacteristicWithoutResponseForService(
           ...getBLEDescriptors("SETTINGS", "UNPAIR"),
           base64.encode("0"),
         );
-
-        await device.cancelConnection().catch((err) => {
-          console.log("Disconnect after unpair:", err);
-        });
+        requestSent = true;
       } catch (err) {
-        console.log("Error sending unpair to mcu: ", err);
+        console.error("Error sending unpair to mcu:", err);
+        await device.cancelConnection().catch((disconnectError) => {
+          console.error("Disconnect after unpair failed:", disconnectError);
+        });
       }
     }
 
-    Toast.show({
-      type: "success",
-      text1: "Module Unpaired",
-      text2: "Successfully unpaired from module.",
-      visibilityTime: 3000,
-    });
-  }, [device]);
+    return requestSent;
+  }, [device, setAutoConnect]);
 
   const updateProfile = useCallback(async () => {
     if (!device) return;

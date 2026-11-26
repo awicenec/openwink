@@ -1,5 +1,5 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Pressable, ScrollView, Text, View } from "react-native";
+import { Pressable, ScrollView, ScrollViewInstance, Text, View } from "react-native";
 import { useRoute } from "@react-navigation/native";
 import IonIcons from "@expo/vector-icons/Ionicons";
 import ToggleSwitch from "toggle-switch-react-native";
@@ -104,7 +104,7 @@ export function Debugger() {
   const [filterText, setFilterText] = useState("");
   const [selectedFilters, setSelectedFilters] = useState<(typeof FILTER_LEVELS)[number][]>([]);
 
-  const scrollViewRef = useRef<ScrollView>(null);
+  const scrollViewRef = useRef<ScrollView | null>(null);
   const hasInitialScrolledRef = useRef(false);
 
   const debugActive = debugLevel !== DebugLevel.NONE;

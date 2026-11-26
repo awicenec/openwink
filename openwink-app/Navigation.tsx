@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Pressable, StatusBar, View } from 'react-native';
+import { Platform, Pressable, StatusBar, View } from 'react-native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { BottomTabBarProps, createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { PlatformPressable, Text } from "@react-navigation/elements";
@@ -34,7 +34,10 @@ const withStatusBar = (Component: React.FC, backgroundColor: string) => {
   const { themeName } = useColorTheme();
   return (props: any) => (
     <View style={{ flex: 1, backgroundColor }}>
-      <StatusBar backgroundColor={backgroundColor} barStyle={themeName === "crystalWhite" ? 'dark-content' : 'light-content'} />
+      <StatusBar 
+        {...(Platform.OS === 'android' && { backgroundColor })}
+        barStyle={themeName === "crystalWhite" ? 'dark-content' : 'light-content'} 
+      />
       <Component {...props} />
     </View>
   );

@@ -51,7 +51,7 @@ This repository contains the code base for several components of the project.
   - For more information on the module board design, visit [here](https://github.com/pyroxenes/openwink-hardware-module)
 
 ## Bluetooth Classic Transport
-OpenWink uses Bluetooth Classic Serial Port Profile (SPP) for communication between the controller app and the Wink Module. The ESP32 firmware uses the `BluetoothSerial` library, and the React Native app uses `react-native-bluetooth-classic` to discover, pair with, and connect to the module.
+This fork uses Bluetooth Classic Serial Port Profile (SPP) for communication between the controller app and the Wink Module. This transport support is specific to this fork and should not be assumed to apply to other OpenWink versions or forks. The ESP32 firmware uses the `BluetoothSerial` library, and the React Native app uses `react-native-bluetooth-classic` to discover, pair with, and connect to the module.
 
 The module advertises as `OpenWink` and exchanges newline-delimited serial frames. App writes use the form `W|characteristic|base64-payload`, app reads use `R|characteristic`, and module notifications or read responses use `N|characteristic|base64-payload` or `V|characteristic|base64-payload`. The existing logical characteristic identifiers remain in use so commands, status monitoring, pairing, settings, and OTA updates share one transport protocol.
 
@@ -91,21 +91,18 @@ The current Classic Bluetooth implementation supports Android SPP. iOS Classic B
 - Built in firmware updates for Wink Module, utilizing the Update Server and Bluetooth Classic SPP.
 
 ### Wink Module
-- Custom PCB designed by [pyroxenes](https://github.com/pyroxenes) allowing for clean integration into the Miata's headlight circuitry.
+- The original code supports a custom PCB designed by [pyroxenes](https://github.com/pyroxenes) allowing for clean integration into the Miata's headlight circuitry.
+- This fork specifically targets modules like [this AliExpress module](https://www.aliexpress.com/item/1005009529679936.html?spm=a2g0o.store_pc_home.promoteWysiwyg_2006860773312.1005009529679936).
 - Powered by a classic ESP32-32E MCU providing Bluetooth Classic SPP communications.
-- Plug and Play installation with no wire splicing required.
 - Open source firmware developed in C++, allowing for custom modification and community contributions.
 - Supports app-based control, OEM retractor button actions, and auxiliary button inputs.
 - Stores module configuration and exposes status information to the controller application.
 - Tracks headlight movement timing for left and right motor actuation.
 - Supports OTA firmware updates through the OpenWink controller app.
 
-## Purchasing
-Coming Soon...
-
 
 ### Support the Project [![BuyMeACoffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/seasaltsaige)
-If you would rather support the open source initiative for the project, feel free to [donate](https://buymeacoffee.com/seasaltsaige) to keep the project alive.
+This supports the original creator of the code. If you would rather support the open source initiative for the project, feel free to [donate](https://buymeacoffee.com/seasaltsaige) to keep the project alive.
 
 ## Contributing [![contributions welcome](https://img.shields.io/badge/contributions-welcome-darkred.svg?style=for-the-badge)](./docs/CONTRIBUTING.md)
 Contributions are always welcome! Whether you found a bug or have a feature that you would like to see added, head over to the [Contribution Guide](./docs/CONTRIBUTING.md), and open a bug report/feature request. Ensure you follow the Code of Conduct, and scan through the open [issues](https://github.com/seasaltsaige/openwink/issues) to ensure you don't create a duplicate request.

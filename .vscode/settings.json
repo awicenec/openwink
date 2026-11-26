@@ -1,3 +1,5 @@
 {
-    "cmake.sourceDirectory": "C:/Users/orion/Documents/projects/openwink/openwink-mcu-platformio"
+    "idf.currentSetup": "/home/awicenec/.espressif/v5.5.2/esp-idf",
+    "platformio-ide.projectRoot": "${workspaceFolder}/openwink-mcu",
+    "cmake.sourceDirectory": "/home/awicenec/git/openwink/openwink-mcu-platformio"
 }

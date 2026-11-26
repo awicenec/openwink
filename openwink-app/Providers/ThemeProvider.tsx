@@ -16,6 +16,7 @@ const ICON_NAME_BY_THEME: Record<ColorTheme.ThemeKey, string> = {
 };
 
 interface StyleSheetInterface {
+  [key: string]: ViewStyle | TextStyle;
   tabContainer: ViewStyle;
   container: ViewStyle;
   infoContainer: ViewStyle;
@@ -142,7 +143,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const colorTheme = useMemo<ThemeColors>(() => ColorTheme[themeName], [themeName]);
 
-  const theme = useMemo<StyleSheet.NamedStyles<StyleSheetInterface>>(
+  const theme = useMemo<Record<keyof StyleSheetInterface, ViewStyle | TextStyle>>(
     () => createThemeStyles(colorTheme, insets),
     [colorTheme, insets.top, insets.bottom, insets.left, insets.right],
   );

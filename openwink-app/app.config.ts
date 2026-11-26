@@ -13,7 +13,7 @@ const variant = process.env.APP_VARIANT ?? 'production';
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
   name: variant === "development" ? "OpenWink Development" : "OpenWink",
-  slug: process.env.EXPO_SLUG ?? "openwink",
+  slug: process.env.EXPO_SLUG ?? "wink",
   version: "2.2.0",
   runtimeVersion: "2.2.0",
   updates: {
@@ -33,7 +33,9 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   orientation: "portrait",
   icon: "./assets/icon_british_racing_green.png",
   userInterfaceStyle: "automatic",
-  newArchEnabled: true,
+  experiments: {
+    reactCompiler: true,
+  },
   splash: {
     image: "./assets/splash_transparent.png",
     resizeMode: "contain",
@@ -64,7 +66,6 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     favicon: "./assets/favicon.png"
   },
   plugins: [
-    "react-native-bluetooth-classic",
     "expo-font",
     [
       "expo-build-properties",
@@ -77,7 +78,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
           useLegacyPackaging: variant !== "production"
         },
         ios: {
-          deploymentTarget: "15.1"
+          deploymentTarget: "16.4"
         }
       }
     ],
@@ -122,10 +123,10 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       ]
       : []),
   ],
-  owner: process.env.EXPO_OWNER ?? "seasaltsaige",
+  owner: process.env.EXPO_OWNER ?? "wici",
   extra: {
     eas: {
-      projectId: process.env.EXPO_PROJECT_ID ?? "6f04b4b4-4888-49c9-8dd1-51111d08e58b"
+      projectId: process.env.EXPO_PROJECT_ID ?? "cb18afe4-3783-4fa3-bc10-1edf604c7c49"
     }
   }
 });

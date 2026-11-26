@@ -4,6 +4,7 @@
 #include "ButtonHandler.h"
 #include "constants.h"
 #include "Storage.h"
+#include "HeadlightIO.h"
 #include "BT.h"
 #include "BTCallbacks.h"
 
@@ -49,9 +50,9 @@ void sleepyEye(bool leftSet, bool rightSet) {
 
   unsigned long initialTime = millis();
   if (leftSet)
-    digitalWrite(OUT_PIN_LEFT_UP, HIGH);
+    HeadlightIO::write(OUT_PIN_LEFT_UP, HIGH);
   if (rightSet)
-    digitalWrite(OUT_PIN_RIGHT_UP, HIGH);
+    HeadlightIO::write(OUT_PIN_RIGHT_UP, HIGH);
 
   bool leftStatusReached = false;
   bool rightStatusReached = false;
@@ -61,11 +62,11 @@ void sleepyEye(bool leftSet, bool rightSet) {
     unsigned long timeElapsed = (millis() - initialTime);
     if (leftSet && !leftStatusReached && timeElapsed >= (left * ButtonHandler::leftMoveTime)) {
       leftStatusReached = true;
-      digitalWrite(OUT_PIN_LEFT_UP, LOW);
+      HeadlightIO::write(OUT_PIN_LEFT_UP, LOW);
     }
     if (rightSet && !rightStatusReached && timeElapsed >= (right * ButtonHandler::rightMoveTime)) {
       rightStatusReached = true;
-      digitalWrite(OUT_PIN_RIGHT_UP, LOW);
+      HeadlightIO::write(OUT_PIN_RIGHT_UP, LOW);
     }
   }
 
@@ -93,12 +94,12 @@ void sleepyReset(bool leftSet, bool rightSet) {
   unsigned long initialTime = millis();
 
   if (leftSet) {
-    digitalWrite(OUT_PIN_LEFT_UP, HIGH);
+    HeadlightIO::write(OUT_PIN_LEFT_UP, HIGH);
     ButtonHandler::leftMoving = true;
     ButtonHandler::leftTimer = millis();
   }
   if (rightSet) {
-    digitalWrite(OUT_PIN_RIGHT_UP, HIGH);
+    HeadlightIO::write(OUT_PIN_RIGHT_UP, HIGH);
     ButtonHandler::rightMoving = true;
     ButtonHandler::rightTimer = millis();
   }
@@ -110,11 +111,11 @@ void sleepyReset(bool leftSet, bool rightSet) {
     unsigned long timeElapsed = (millis() - initialTime);
     if (!ButtonHandler::isLeftMoving()) {
       leftStatusReached = true;
-      digitalWrite(OUT_PIN_LEFT_UP, LOW);
+      HeadlightIO::write(OUT_PIN_LEFT_UP, LOW);
     }
     if (!ButtonHandler::isRightMoving()) {
       rightStatusReached = true;
-      digitalWrite(OUT_PIN_RIGHT_UP, LOW);
+      HeadlightIO::write(OUT_PIN_RIGHT_UP, LOW);
     }
   }
 
@@ -138,13 +139,13 @@ void bothUp() {
   ButtonHandler::leftTimer = millis();
   ButtonHandler::rightTimer = millis();
   if (leftStatus != 1) {
-    digitalWrite(OUT_PIN_LEFT_DOWN, LOW);
-    digitalWrite(OUT_PIN_LEFT_UP, HIGH);
+    HeadlightIO::write(OUT_PIN_LEFT_DOWN, LOW);
+    HeadlightIO::write(OUT_PIN_LEFT_UP, HIGH);
   }
 
   if (rightStatus != 1) {
-    digitalWrite(OUT_PIN_RIGHT_DOWN, LOW);
-    digitalWrite(OUT_PIN_RIGHT_UP, HIGH);
+    HeadlightIO::write(OUT_PIN_RIGHT_DOWN, LOW);
+    HeadlightIO::write(OUT_PIN_RIGHT_UP, HIGH);
   }
 
   leftStatus = 1;
@@ -162,13 +163,13 @@ void bothDown() {
   ButtonHandler::rightTimer = millis();
 
   if (leftStatus != 0) {
-    digitalWrite(OUT_PIN_LEFT_DOWN, HIGH);
-    digitalWrite(OUT_PIN_LEFT_UP, LOW);
+    HeadlightIO::write(OUT_PIN_LEFT_DOWN, HIGH);
+    HeadlightIO::write(OUT_PIN_LEFT_UP, LOW);
   }
 
   if (rightStatus != 0) {
-    digitalWrite(OUT_PIN_RIGHT_DOWN, HIGH);
-    digitalWrite(OUT_PIN_RIGHT_UP, LOW);
+    HeadlightIO::write(OUT_PIN_RIGHT_DOWN, HIGH);
+    HeadlightIO::write(OUT_PIN_RIGHT_UP, LOW);
   }
   leftStatus = 0;
   rightStatus = 0;
@@ -186,22 +187,22 @@ void bothBlink() {
   ButtonHandler::rightTimer = millis();
 
   if (leftStatus != 1) {
-    digitalWrite(OUT_PIN_LEFT_DOWN, LOW);
-    digitalWrite(OUT_PIN_LEFT_UP, HIGH);
+    HeadlightIO::write(OUT_PIN_LEFT_DOWN, LOW);
+    HeadlightIO::write(OUT_PIN_LEFT_UP, HIGH);
     leftStatus = 1;
   } else {
-    digitalWrite(OUT_PIN_LEFT_DOWN, HIGH);
-    digitalWrite(OUT_PIN_LEFT_UP, LOW);
+    HeadlightIO::write(OUT_PIN_LEFT_DOWN, HIGH);
+    HeadlightIO::write(OUT_PIN_LEFT_UP, LOW);
     leftStatus = 0;
   }
 
   if (rightStatus != 1) {
-    digitalWrite(OUT_PIN_RIGHT_DOWN, LOW);
-    digitalWrite(OUT_PIN_RIGHT_UP, HIGH);
+    HeadlightIO::write(OUT_PIN_RIGHT_DOWN, LOW);
+    HeadlightIO::write(OUT_PIN_RIGHT_UP, HIGH);
     rightStatus = 1;
   } else {
-    digitalWrite(OUT_PIN_RIGHT_DOWN, HIGH);
-    digitalWrite(OUT_PIN_RIGHT_UP, LOW);
+    HeadlightIO::write(OUT_PIN_RIGHT_DOWN, HIGH);
+    HeadlightIO::write(OUT_PIN_RIGHT_UP, LOW);
     rightStatus = 0;
   }
 
@@ -216,22 +217,22 @@ void bothBlink() {
   ButtonHandler::leftTimer = millis();
   ButtonHandler::rightTimer = millis();
   if (leftStatus != 1) {
-    digitalWrite(OUT_PIN_LEFT_DOWN, LOW);
-    digitalWrite(OUT_PIN_LEFT_UP, HIGH);
+    HeadlightIO::write(OUT_PIN_LEFT_DOWN, LOW);
+    HeadlightIO::write(OUT_PIN_LEFT_UP, HIGH);
     leftStatus = 1;
   } else {
-    digitalWrite(OUT_PIN_LEFT_DOWN, HIGH);
-    digitalWrite(OUT_PIN_LEFT_UP, LOW);
+    HeadlightIO::write(OUT_PIN_LEFT_DOWN, HIGH);
+    HeadlightIO::write(OUT_PIN_LEFT_UP, LOW);
     leftStatus = 0;
   }
 
   if (rightStatus != 1) {
-    digitalWrite(OUT_PIN_RIGHT_DOWN, LOW);
-    digitalWrite(OUT_PIN_RIGHT_UP, HIGH);
+    HeadlightIO::write(OUT_PIN_RIGHT_DOWN, LOW);
+    HeadlightIO::write(OUT_PIN_RIGHT_UP, HIGH);
     rightStatus = 1;
   } else {
-    digitalWrite(OUT_PIN_RIGHT_DOWN, HIGH);
-    digitalWrite(OUT_PIN_RIGHT_UP, LOW);
+    HeadlightIO::write(OUT_PIN_RIGHT_DOWN, HIGH);
+    HeadlightIO::write(OUT_PIN_RIGHT_UP, LOW);
     rightStatus = 0;
   }
 
@@ -248,22 +249,22 @@ void bothSwap() {
   ButtonHandler::rightTimer = millis();
 
   if (leftStatus == 0) {
-    digitalWrite(OUT_PIN_LEFT_DOWN, LOW);
-    digitalWrite(OUT_PIN_LEFT_UP, HIGH);
+    HeadlightIO::write(OUT_PIN_LEFT_DOWN, LOW);
+    HeadlightIO::write(OUT_PIN_LEFT_UP, HIGH);
     leftStatus = 1;
   } else {
-    digitalWrite(OUT_PIN_LEFT_DOWN, HIGH);
-    digitalWrite(OUT_PIN_LEFT_UP, LOW);
+    HeadlightIO::write(OUT_PIN_LEFT_DOWN, HIGH);
+    HeadlightIO::write(OUT_PIN_LEFT_UP, LOW);
     leftStatus = 0;
   }
 
   if (rightStatus == 0) {
-    digitalWrite(OUT_PIN_RIGHT_DOWN, LOW);
-    digitalWrite(OUT_PIN_RIGHT_UP, HIGH);
+    HeadlightIO::write(OUT_PIN_RIGHT_DOWN, LOW);
+    HeadlightIO::write(OUT_PIN_RIGHT_UP, HIGH);
     rightStatus = 1;
   } else {
-    digitalWrite(OUT_PIN_RIGHT_DOWN, HIGH);
-    digitalWrite(OUT_PIN_RIGHT_UP, LOW);
+    HeadlightIO::write(OUT_PIN_RIGHT_DOWN, HIGH);
+    HeadlightIO::write(OUT_PIN_RIGHT_UP, LOW);
     rightStatus = 0;
   }
 
@@ -278,8 +279,8 @@ void leftUp() {
   ButtonHandler::leftMoving = true;
   ButtonHandler::leftTimer = millis();
   if (leftStatus != 1) {
-    digitalWrite(OUT_PIN_LEFT_DOWN, LOW);
-    digitalWrite(OUT_PIN_LEFT_UP, HIGH);
+    HeadlightIO::write(OUT_PIN_LEFT_DOWN, LOW);
+    HeadlightIO::write(OUT_PIN_LEFT_UP, HIGH);
     leftStatus = 1;
   }
   while (ButtonHandler::isBusy()) {}
@@ -291,8 +292,8 @@ void leftDown() {
   ButtonHandler::leftMoving = true;
   ButtonHandler::leftTimer = millis();
   if (leftStatus != 0) {
-    digitalWrite(OUT_PIN_LEFT_DOWN, HIGH);
-    digitalWrite(OUT_PIN_LEFT_UP, LOW);
+    HeadlightIO::write(OUT_PIN_LEFT_DOWN, HIGH);
+    HeadlightIO::write(OUT_PIN_LEFT_UP, LOW);
     leftStatus = 0;
   }
   while (ButtonHandler::isBusy()) {}
@@ -305,12 +306,12 @@ void leftWink() {
   ButtonHandler::leftTimer = millis();
 
   if (leftStatus != 1) {
-    digitalWrite(OUT_PIN_LEFT_DOWN, LOW);
-    digitalWrite(OUT_PIN_LEFT_UP, HIGH);
+    HeadlightIO::write(OUT_PIN_LEFT_DOWN, LOW);
+    HeadlightIO::write(OUT_PIN_LEFT_UP, HIGH);
     leftStatus = 1;
   } else {
-    digitalWrite(OUT_PIN_LEFT_DOWN, HIGH);
-    digitalWrite(OUT_PIN_LEFT_UP, LOW);
+    HeadlightIO::write(OUT_PIN_LEFT_DOWN, HIGH);
+    HeadlightIO::write(OUT_PIN_LEFT_UP, LOW);
     leftStatus = 0;
   }
 
@@ -322,12 +323,12 @@ void leftWink() {
   ButtonHandler::leftMoving = true;
   ButtonHandler::leftTimer = millis();
   if (leftStatus != 1) {
-    digitalWrite(OUT_PIN_LEFT_DOWN, LOW);
-    digitalWrite(OUT_PIN_LEFT_UP, HIGH);
+    HeadlightIO::write(OUT_PIN_LEFT_DOWN, LOW);
+    HeadlightIO::write(OUT_PIN_LEFT_UP, HIGH);
     leftStatus = 1;
   } else {
-    digitalWrite(OUT_PIN_LEFT_DOWN, HIGH);
-    digitalWrite(OUT_PIN_LEFT_UP, LOW);
+    HeadlightIO::write(OUT_PIN_LEFT_DOWN, HIGH);
+    HeadlightIO::write(OUT_PIN_LEFT_UP, LOW);
     leftStatus = 0;
   }
   while (ButtonHandler::isBusy()) {}
@@ -340,8 +341,8 @@ void rightUp() {
   ButtonHandler::rightMoving = true;
   ButtonHandler::rightTimer = millis();
   if (rightStatus != 1) {
-    digitalWrite(OUT_PIN_RIGHT_DOWN, LOW);
-    digitalWrite(OUT_PIN_RIGHT_UP, HIGH);
+    HeadlightIO::write(OUT_PIN_RIGHT_DOWN, LOW);
+    HeadlightIO::write(OUT_PIN_RIGHT_UP, HIGH);
     rightStatus = 1;
   }
   while (ButtonHandler::isBusy()) {}
@@ -353,8 +354,8 @@ void rightDown() {
   ButtonHandler::rightMoving = true;
   ButtonHandler::rightTimer = millis();
   if (rightStatus != 0) {
-    digitalWrite(OUT_PIN_RIGHT_UP, LOW);
-    digitalWrite(OUT_PIN_RIGHT_DOWN, HIGH);
+    HeadlightIO::write(OUT_PIN_RIGHT_UP, LOW);
+    HeadlightIO::write(OUT_PIN_RIGHT_DOWN, HIGH);
     rightStatus = 0;
   }
   while (ButtonHandler::isBusy()) {}
@@ -366,12 +367,12 @@ void rightWink() {
   ButtonHandler::rightMoving = true;
   ButtonHandler::rightTimer = millis();
   if (rightStatus != 1) {
-    digitalWrite(OUT_PIN_RIGHT_DOWN, LOW);
-    digitalWrite(OUT_PIN_RIGHT_UP, HIGH);
+    HeadlightIO::write(OUT_PIN_RIGHT_DOWN, LOW);
+    HeadlightIO::write(OUT_PIN_RIGHT_UP, HIGH);
     rightStatus = 1;
   } else {
-    digitalWrite(OUT_PIN_RIGHT_DOWN, HIGH);
-    digitalWrite(OUT_PIN_RIGHT_UP, LOW);
+    HeadlightIO::write(OUT_PIN_RIGHT_DOWN, HIGH);
+    HeadlightIO::write(OUT_PIN_RIGHT_UP, LOW);
     rightStatus = 0;
   }
 
@@ -382,12 +383,12 @@ void rightWink() {
   ButtonHandler::rightMoving = true;
   ButtonHandler::rightTimer = millis();
   if (rightStatus != 1) {
-    digitalWrite(OUT_PIN_RIGHT_DOWN, LOW);
-    digitalWrite(OUT_PIN_RIGHT_UP, HIGH);
+    HeadlightIO::write(OUT_PIN_RIGHT_DOWN, LOW);
+    HeadlightIO::write(OUT_PIN_RIGHT_UP, HIGH);
     rightStatus = 1;
   } else {
-    digitalWrite(OUT_PIN_RIGHT_DOWN, HIGH);
-    digitalWrite(OUT_PIN_RIGHT_UP, LOW);
+    HeadlightIO::write(OUT_PIN_RIGHT_DOWN, HIGH);
+    HeadlightIO::write(OUT_PIN_RIGHT_UP, LOW);
     rightStatus = 0;
   }
   while (ButtonHandler::isBusy()) {}
@@ -462,8 +463,8 @@ void waveHeadlights(WAVE_START_SIDE side) {
     switch (waveState) {
       case START_SIDE:
         // Start the starting side in the movement direction (if starting low, UP, if starting high, DOWN)
-        digitalWrite(SIDE_DOWN, !dir);
-        digitalWrite(SIDE_UP, dir);
+        HeadlightIO::write(SIDE_DOWN, !dir);
+        HeadlightIO::write(SIDE_UP, dir);
         // begin handler movement
         startMovement(STRT_SIDE);
         // Start timer for percentage based wave
@@ -475,8 +476,8 @@ void waveHeadlights(WAVE_START_SIDE side) {
       case START_OPP:
         //
         if ((millis() - waveTimer) >= (delay * headlightMultiplier)) {
-          digitalWrite(OPP_DOWN, !dir);
-          digitalWrite(OPP_UP, dir);
+          HeadlightIO::write(OPP_DOWN, !dir);
+          HeadlightIO::write(OPP_UP, dir);
 
           waveSetStatus(STRT_SIDE, (dir ? (headlightMultiplier * 100) : ((1.0 - headlightMultiplier) * 100) + 10));
           startMovement(OPP_SIDE);
@@ -491,8 +492,8 @@ void waveHeadlights(WAVE_START_SIDE side) {
       case RETURN_SIDE:
         // Once left stops moving, send back up
         if (!isMoving(STRT_SIDE)) {
-          digitalWrite(SIDE_DOWN, dir);
-          digitalWrite(SIDE_UP, !dir);
+          HeadlightIO::write(SIDE_DOWN, dir);
+          HeadlightIO::write(SIDE_UP, !dir);
 
           waveSetStatus(STRT_SIDE, dir);
           startMovement(STRT_SIDE);
@@ -505,8 +506,8 @@ void waveHeadlights(WAVE_START_SIDE side) {
       case RETURN_OPP:
         // Once right stops moving, send it back down
         if (!isMoving(OPP_SIDE)) {
-          digitalWrite(OPP_DOWN, dir);
-          digitalWrite(OPP_UP, !dir);
+          HeadlightIO::write(OPP_DOWN, dir);
+          HeadlightIO::write(OPP_UP, !dir);
 
           waveSetStatus(OPP_SIDE, dir);
           startMovement(OPP_SIDE);
@@ -519,8 +520,8 @@ void waveHeadlights(WAVE_START_SIDE side) {
       case DONE_SIDE:
         // Wait for left to finish moving, and turn it off
         if (!isMoving(STRT_SIDE)) {
-          digitalWrite(SIDE_DOWN, LOW);
-          digitalWrite(SIDE_UP, LOW);
+          HeadlightIO::write(SIDE_DOWN, LOW);
+          HeadlightIO::write(SIDE_UP, LOW);
 
           waveSetStatus(STRT_SIDE, !dir);
 
@@ -532,8 +533,8 @@ void waveHeadlights(WAVE_START_SIDE side) {
       case DONE_OPP:
         // Wait for right to finish moving, and turn it off
         if (!isMoving(OPP_SIDE)) {
-          digitalWrite(OPP_DOWN, LOW);
-          digitalWrite(OPP_UP, LOW);
+          HeadlightIO::write(OPP_DOWN, LOW);
+          HeadlightIO::write(OPP_UP, LOW);
 
           waveSetStatus(OPP_SIDE, !dir);
 
@@ -551,8 +552,8 @@ void waveHeadlights(WAVE_START_SIDE side) {
 }
 
 void setAllOff() {
-  digitalWrite(OUT_PIN_LEFT_DOWN, LOW);
-  digitalWrite(OUT_PIN_LEFT_UP, LOW);
-  digitalWrite(OUT_PIN_RIGHT_DOWN, LOW);
-  digitalWrite(OUT_PIN_RIGHT_UP, LOW);
+  HeadlightIO::write(OUT_PIN_LEFT_DOWN, LOW);
+  HeadlightIO::write(OUT_PIN_LEFT_UP, LOW);
+  HeadlightIO::write(OUT_PIN_RIGHT_DOWN, LOW);
+  HeadlightIO::write(OUT_PIN_RIGHT_UP, LOW);
 }

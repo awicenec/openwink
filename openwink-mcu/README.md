@@ -12,32 +12,53 @@ Please keep in mind, this directory is highly volatile. See [issue #14](https://
 </div>
 
 ## Getting Started
-### Arduino IDE
-Download and install the latest version of the [Arduino IDE](https://www.arduino.cc/en/software/).
+The firmware is built with [PlatformIO](https://platformio.org/). Open this directory as the PlatformIO project and use a classic ESP32 board (the configuration targets `esp32dev`). Do not use an ESP32-S2, ESP32-S3, or ESP32-C3 because those variants do not provide Bluetooth Classic SPP.
 
-- The firmware uses the `BluetoothSerial` library included with the ESP32 Arduino core.
-- Pair the module in the operating system Bluetooth settings before connecting from the Android app. The module advertises as `OpenWink` and communicates over SPP using newline-delimited frames.
-- In the Board Manager, search for and install **esp32**@latest, then select a classic ESP32 board such as an ESP32-DevKit or ESP32-32E module. Do not select an ESP32-S2, ESP32-S3, or ESP32-C3 board because those variants do not provide Bluetooth Classic SPP.
-- Open the project in the IDE.
-- Connect and program the ESP module.
-
-### PlatformIO
-From this directory, compile the firmware with:
+Compile the firmware with:
 
 ```bash
 pio run
 ```
 
-Connect the module and upload it with:
+Connect the module and upload it:
 
 ```bash
-pio run --target upload
+pio run -t upload
 ```
 
-Open the serial monitor at the configured 115200 baud rate with:
+If PlatformIO cannot select the correct serial port, list available ports and pass the desired port with `--upload-port`:
+
+```bash
+pio device list
+pio run -t upload --upload-port /dev/ttyUSB0
+```
+
+Open the serial monitor at 115200 baud with:
 
 ```bash
 pio device monitor
+```
+
+The firmware uses the `BluetoothSerial` library included with the ESP32 Arduino framework. Pair the module in the operating system Bluetooth settings before connecting from the Android app. The module advertises as `OpenWink` and communicates over SPP using newline-delimited frames.
+
+## Light Simulation and Tests
+
+The simulator firmware uses `pio run -e esp32dev-sim`. It emulates left/right light travel and feedback without driving the headlight output pins, so the MCU can be exercised without the lights connected. Bluetooth and the OEM/auxiliary inputs remain active. The default `esp32dev` environment continues to use physical light outputs and feedback.
+
+Run the host-side simulator tests from the repository root:
+
+```bash
+cmake -S tests/light-simulator -B /tmp/openwink-light-simulator-tests
+cmake --build /tmp/openwink-light-simulator-tests
+ctest --test-dir /tmp/openwink-light-simulator-tests --output-on-failure
+```
+
+The tests cover proportional position updates, independent left/right travel and feedback, stopping on conflicting outputs, stopping and reversing from a partial position, zero configured travel time, and `millis()` counter wraparound.
+
+Build the simulator firmware from this directory with:
+
+```bash
+pio run -e esp32dev-sim
 ```
 
 ## About the Code
