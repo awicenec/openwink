@@ -1,7 +1,6 @@
 #pragma once
 
 #include <Preferences.h>
-#include <NimBLEDevice.h>
 #include <string>
 
 #include "esp_system.h"

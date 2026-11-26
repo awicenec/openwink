@@ -1,8 +1,9 @@
+#include <Arduino.h>
 #include <string>
 #include "CommandHandler.h"
 #include "AuxHandler.h"
-#include "BLE.h"
-#include "BLECallbacks.h"
+#include "BT.h"
+#include "BTCallbacks.h"
 #include "MainFunctions.h"
 #include "ButtonHandler.h"
 
@@ -29,7 +30,7 @@ void CommandHandler::parseCustomCommand(string command) {
 }
 
 void CommandHandler::handleQueuedCommand() {
-  BLE::setBusy(true);
+  BT::setBusy(true);
   int command = queuedCommand;
 
   bool wasSleepy = false;
@@ -123,7 +124,7 @@ void CommandHandler::handleQueuedCommand() {
         if (leftStatus == 1) rightUp();
         else rightDown();
         setAllOff();
-        BLE::updateHeadlightChars();
+        BT::updateHeadlightChars();
       }
       waveHeadlights(WAVE_START_SIDE::LEFT);
 
@@ -140,7 +141,7 @@ void CommandHandler::handleQueuedCommand() {
         if (rightStatus == 1) leftUp();
         else leftDown();
         setAllOff();
-        BLE::updateHeadlightChars();
+        BT::updateHeadlightChars();
       }
       waveHeadlights(WAVE_START_SIDE::RIGHT);
 
@@ -263,7 +264,7 @@ void CommandHandler::handleQueuedCommand() {
   }
 
   setAllOff();
-  BLE::setBusy(false);
+  BT::setBusy(false);
 }
 
 void CommandHandler::handleQueuedCustomCommand() {
@@ -277,7 +278,7 @@ void CommandHandler::handleQueuedCustomCommand() {
     sleepyReset(true, true);
   }
 
-  BLE::setBusy(true);
+  BT::setBusy(true);
   for (int i = 0; i < commandSequence.size(); i++) {
     auto cmd = commandSequence[i];
 
@@ -342,7 +343,7 @@ void CommandHandler::handleQueuedCustomCommand() {
             if (leftStatus == 1) rightUp();
             else rightDown();
             setAllOff();
-            BLE::updateHeadlightChars();
+            BT::updateHeadlightChars();
           }
           waveHeadlights(WAVE_START_SIDE::LEFT);
           break;
@@ -353,7 +354,7 @@ void CommandHandler::handleQueuedCustomCommand() {
             if (rightStatus == 1) leftUp();
             else leftDown();
             setAllOff();
-            BLE::updateHeadlightChars();
+            BT::updateHeadlightChars();
           }
           waveHeadlights(WAVE_START_SIDE::RIGHT);
           break;
@@ -457,7 +458,7 @@ void CommandHandler::handleQueuedCustomCommand() {
     sleepyEye(true, true);
 
   ButtonHandler::setCustomCommandActive(false);
-  BLE::setCustomStatus(0);
-  BLE::setBusy(false);
+  BT::setCustomStatus(0);
+  BT::setBusy(false);
   commandSequence.clear();
 }

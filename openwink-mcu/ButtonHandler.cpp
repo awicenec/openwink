@@ -3,8 +3,8 @@
 
 #include <Arduino.h>
 
-#include "BLE.h"
-#include "BLECallbacks.h"
+#include "BT.h"
+#include "BTCallbacks.h"
 #include "MainFunctions.h"
 #include "Storage.h"
 #include "AuxHandler.h"
@@ -63,7 +63,7 @@ void ButtonHandler::loopCustomCommandInterruptHandler() {
   // if (!ButtonHandler::customCommandActive) return;
   // Send interrupt command; 0 = turn command off.
   ButtonHandler::setCustomCommandActive(false);
-  BLE::setCustomStatus(0);
+  BT::setCustomStatus(0);
 }
 
 void ButtonHandler::setCustomCommandActive(bool value) {
@@ -125,13 +125,14 @@ void ButtonHandler::handleButtonPressesResponse(int numberOfPresses) {
 
   // Uses above array of items
   string response = customButtonPressArray[numberOfPresses];
+  Serial.printf("ButtonHandler response: %s\n", response);
 
   if (response == "20") {
 
     Storage::reset();
 
-    if (BLE::getDeviceConnected())
-      BLE::sendReset();
+    if (BT::getDeviceConnected())
+      BT::sendReset();
 
     // reset sequence to visually indicate reset success
     leftWink();
@@ -261,11 +262,11 @@ void ButtonHandler::handleButtonPressesResponse(int numberOfPresses) {
   } else if (response == "12" && customButtonStatusEnabled) {
     bool swap = Storage::getHeadlightOrientation();
     Storage::setHeadlightOrientation(!swap);
-    BLE::setSwapStatus(!swap);
-    BLE::setBusy(true);
+    BT::setSwapStatus(!swap);
+    BT::setBusy(true);
     leftWink();
     setAllOff();
-    BLE::setBusy(false);
+    BT::setBusy(false);
 
     return;
   }
@@ -279,7 +280,7 @@ void ButtonHandler::handleButtonPressesResponse(int numberOfPresses) {
     if (isSleepy())
       wasSleepy = true;
 
-    BLE::setBusy(true);
+    BT::setBusy(true);
 
     switch (parsed) {
     case 1:
@@ -354,7 +355,7 @@ void ButtonHandler::handleButtonPressesResponse(int numberOfPresses) {
         else
           rightDown();
         setAllOff();
-        BLE::updateHeadlightChars();
+        BT::updateHeadlightChars();
       }
       waveHeadlights(WAVE_START_SIDE::LEFT);
       if (wasSleepy)
@@ -370,7 +371,7 @@ void ButtonHandler::handleButtonPressesResponse(int numberOfPresses) {
         else
           leftDown();
         setAllOff();
-        BLE::updateHeadlightChars();
+        BT::updateHeadlightChars();
       }
       waveHeadlights(WAVE_START_SIDE::RIGHT);
       if (wasSleepy)
@@ -391,14 +392,15 @@ void ButtonHandler::handleButtonPressesResponse(int numberOfPresses) {
 
   setAllOff();
 
-  BLE::updateHeadlightChars();
-  BLE::setBusy(false);
+  BT::updateHeadlightChars();
+  BT::setBusy(false);
 }
 
 void ButtonHandler::loopButtonHandler() {
   int buttonInput = digitalRead(OEM_BUTTON_INPUT);
 
   if (buttonInput != initialButton) {
+    Serial.printf("Button event: %d\n", buttonInput);
     // every time button is pressed, reset mainTimer to allow sleep to function
     // correctly
     mainTimer = millis();
@@ -416,7 +418,7 @@ void ButtonHandler::loopButtonHandler() {
 
     debounceOccurred = true;
     buttonPressCounter++;
-    
+
     ButtonHandler::loopCustomCommandInterruptHandler();
     initialButton = buttonInput;
     // since debounce just happened, state would need to switch again for this
@@ -473,6 +475,7 @@ void ButtonHandler::loopButtonHandler() {
 
     buttonPressCounter = 0;
   }
+  // Serial.printf("ButtonHandler counter: %d\n", buttonPressCounter);
 
   initialButton = buttonInput;
 }
@@ -488,7 +491,7 @@ void ButtonHandler::loopLeftMonitor() {
   if (!leftMoving && headlightStatus == HIGH) {
     leftMoving = true;
     leftTimer = millis();
-    BLE::setBusy(true);
+    BT::setBusy(true);
     return;
   }
 
@@ -505,7 +508,7 @@ void ButtonHandler::loopLeftMonitor() {
     // If both left and right have stopped
     if (!rightMoving) {
       updateHeadlightDelay();
-      // BLE::setBusy(false);
+      // BT::setBusy(false);
       ButtonHandler::setBusy(false);
     }
     return;
@@ -522,7 +525,7 @@ void ButtonHandler::loopRightMonitor() {
   if (!rightMoving && headlightStatus == HIGH) {
     rightMoving = true;
     rightTimer = millis();
-    BLE::setBusy(true);
+    BT::setBusy(true);
     return;
   }
 
@@ -538,7 +541,7 @@ void ButtonHandler::loopRightMonitor() {
     // If both left and right have stopped
     if (!leftMoving) {
       updateHeadlightDelay();
-      // BLE::setBusy(false);
+      // BT::setBusy(false);
       ButtonHandler::setBusy(false);
     }
     return;
@@ -550,12 +553,11 @@ void ButtonHandler::updateHeadlightDelay() {
   int right = static_cast<int>(rightMoveTime);
   Storage::setMotionIn(SIDE::L, left);
   Storage::setMotionIn(SIDE::R, right);
-  BLE::setMotionInValue(to_string(left) + "-" + to_string(right));
+  BT::setMotionInValue(to_string(left) + "-" + to_string(right));
 }
 
 void ButtonHandler::updateButtonSleep() {
-
-  if (!BLE::getDeviceConnected() && !CommandHandler::custom_command_loop && (millis() - mainTimer) > advertiseTime_ms &&
+  if (!BT::getDeviceConnected() && (millis() - mainTimer) > advertiseTime_ms &&
       (millis() - mainTimer) > awakeTime_ms) {
     int buttonInput = digitalRead(OEM_BUTTON_INPUT);
     
@@ -564,12 +566,8 @@ void ButtonHandler::updateButtonSleep() {
     else if (buttonInput == 0)
       esp_sleep_enable_ext0_wakeup((gpio_num_t)OEM_BUTTON_INPUT, 1);
 
-    // any low transition (press, active low) for aux inputs cause wake
-    if (AuxHandler::getAuxStatus()) 
-      esp_sleep_enable_ext1_wakeup((1ULL << AUX1_INPUT) | (1ULL << AUX2_INPUT), ESP_EXT1_WAKEUP_ANY_LOW);
-
-
-    if (!BLE::getDeviceConnected())
-      esp_deep_sleep_start();
+    // For now we just don't sleep
+    // if (!BT::getDeviceConnected())
+    //   esp_deep_sleep_start();
   }
 }

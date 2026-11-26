@@ -34,10 +34,10 @@ See more about the current state of the app in the app [Gallery](../docs/media/a
 > expo-blur
 > @react-navigation/bottom-tabs
 > @react-navigation/native-stack
-> react-native-ble-plx
+> react-native-bluetooth-classic
 ```
 
-This React Native project is managed with Expo and EAS, allowing for faster iteration through Expo development builds. Bluetooth Low Energy functionality is provided through `react-native-ble-plx`.
+This React Native project is managed with Expo and EAS, allowing for faster iteration through Expo development builds. Bluetooth Classic SPP functionality is provided through `react-native-bluetooth-classic` on Android. iOS Classic Bluetooth requires an MFi-certified accessory protocol.
 
 ## Getting Started
 

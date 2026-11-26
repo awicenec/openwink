@@ -6,7 +6,7 @@ import React, {
   useRef,
   useEffect,
 } from "react";
-import { Device } from "react-native-ble-plx";
+import { ClassicDevice as Device } from "../helper/ClassicBluetooth";
 import base64 from "react-native-base64";
 import { BINDING_DELETE_FLAG, DebugLevel, getBLEDescriptors, SettingFlag } from "../helper/Constants";
 import {

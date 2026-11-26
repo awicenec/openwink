@@ -53,7 +53,7 @@
     "react": "19.1.0",
     "react-native": "0.81.5",
     "react-native-base64": "^0.2.1",
-    "react-native-ble-plx": "^3.5.1",
+    "react-native-bluetooth-classic": "1.73.0-rc.17",
     "react-native-bouncy-checkbox": "^4.1.2",
     "react-native-device-info": "^14.1.1",
     "react-native-draglist": "^3.9.9",

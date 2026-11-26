@@ -3,13 +3,13 @@
 #include <string.h>
 
 #include "AuxHandler.h"
-#include "BLE.h"
-#include "BLECallbacks.h"
 #include "ButtonHandler.h"
 #include "CommandHandler.h"
 #include "MainFunctions.h"
 #include "Storage.h"
 #include "constants.h"
+#include "BT.h"
+#include "BTCallbacks.h"
 
 using namespace std;
 
@@ -34,7 +34,7 @@ void setup() {
 
   ButtonHandler::readOnWakeup();
 
-  BLE::init("OpenWink");
+  BT::init("OpenWink");
 
   ButtonHandler::readOnWakeup();
   Storage::begin("oem-store");
@@ -44,9 +44,9 @@ void setup() {
   ButtonHandler::readOnWakeup();
   esp_sleep_enable_timer_wakeup(sleepTime_us);
 
-  printf("Version %s\n", FIRMWARE_VERSION);
+  printf("Firmware version %s\n", FIRMWARE_VERSION);
   ButtonHandler::readOnWakeup();
-  BLE::start();
+  BT::start();
 
   ButtonHandler::readWakeUpReason();
   ButtonHandler::readOnWakeup();
@@ -69,13 +69,7 @@ void motionInMonitorTask(void *params) {
 
 void loop() {
 
-  if (auth_status != AuthState::UNCLAIMED &&
-      auth_status != AuthState::AUTHENTICATED &&
-      (millis() > (authTimer + AUTH_TIME_MS))) {
-    NimBLEDevice::getServer()->disconnect(authConnInfo);
-    authConnInfo = BLE_HS_CONN_HANDLE_NONE;
-    auth_status = AuthState::UNCLAIMED;
-  }
+  BT::loop();
 
   if (otaUpdateRestartQueued && millis() > (updateRestartTimer + 3000))
     ESP.restart();

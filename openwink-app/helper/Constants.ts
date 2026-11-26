@@ -27,6 +27,7 @@ export const BLE = {
         CUSTOM_BUTTON: "795a9433-cf23-4550-80b5-70a0c9413cac",
         GENERAL_SETTINGS: "bf133860-e47e-43e3-b1ed-cd87a1d9cb63",
         AUTH: "f61146f2-791d-4ef7-95aa-b565097f69c2",
+        UNPAIR: "c67c4fd1-21ce-4a75-bd16-629f990e575d",
         AUX_BUTTONS: "bf3d4b2c-0620-4b34-9474-37aa6cef28b9",
         DEBUG: "5015946c-7bfb-4b78-b748-2eeb96712164",
       },

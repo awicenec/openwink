@@ -16,11 +16,12 @@ An open-source, programmable pop-up headlight controller for 1989-1997 NA Mazda 
 
 [![C++](https://img.shields.io/badge/c++-%2300599C.svg?style=for-the-badge&logo=c%2B%2B&logoColor=white)](https://cplusplus.com/)
 [![Espressif](https://img.shields.io/badge/espressif-E7352C.svg?style=for-the-badge&logo=espressif&logoColor=white)](https://www.espressif.com/)
-[![BLE](https://img.shields.io/badge/Bluetooth_Low_Energy-0082FC.svg?style=for-the-badge&logo=Bluetooth&logoColor=white)](https://www.bluetooth.com/learn-about-bluetooth/tech-overview/)
+[![Bluetooth Classic](https://img.shields.io/badge/Bluetooth_Classic-0082FC.svg?style=for-the-badge&logo=Bluetooth&logoColor=white)](https://www.bluetooth.com/learn-about-bluetooth/tech-overview/)
 </div>
 
 # Table of Contents
 - [About the Project](#about-the-project)
+- [Bluetooth Classic Transport](#bluetooth-classic-transport)
 - [Project Features](#project-features)
   - [Update Server](#update-server)
   - [Controller Application](#controller-application)
@@ -49,6 +50,13 @@ This repository contains the code base for several components of the project.
   - For more information on module flashing, visit [here](./docs/build/FLASHING.md).
   - For more information on the module board design, visit [here](https://github.com/pyroxenes/openwink-hardware-module)
 
+## Bluetooth Classic Transport
+OpenWink uses Bluetooth Classic Serial Port Profile (SPP) for communication between the controller app and the Wink Module. The ESP32 firmware uses the `BluetoothSerial` library, and the React Native app uses `react-native-bluetooth-classic` to discover, pair with, and connect to the module.
+
+The module advertises as `OpenWink` and exchanges newline-delimited serial frames. App writes use the form `W|characteristic|base64-payload`, app reads use `R|characteristic`, and module notifications or read responses use `N|characteristic|base64-payload` or `V|characteristic|base64-payload`. The existing logical characteristic identifiers remain in use so commands, status monitoring, pairing, settings, and OTA updates share one transport protocol.
+
+The current Classic Bluetooth implementation supports Android SPP. iOS Classic Bluetooth requires an MFi-certified accessory protocol and compatible hardware, so iOS connectivity requires additional certification and protocol work.
+
 ## Project Features
 ### Update Server
 - Manages over the air (OTA) firmware updates for the Wink Module.
@@ -59,7 +67,7 @@ This repository contains the code base for several components of the project.
 
 ### Controller Application 
 - Mobile application built with React Native and Expo, allowing for cross platform build for both Android and iOS. (Pre-built app currently available only for Android. See [Custom Build Guide](./docs/build/BUILD.md#custom-build-artifact) for more information)
-- Controller based on Bluetooth Low Energy (BLE), allowing for long range communication and control.
+- Controller based on Bluetooth Classic SPP, allowing direct serial communication and control.
 - **Default Commands**: Left/Right/Both Up, Down, Blink/Wink and Wave.
 - **Manual Control**: Independently raise or lower the left headlight, right headlight, or both headlights directly from the app.
 - **Live Headlight Status**: The app mirrors the current headlight state in near real time, animating commands as they happen on the car.
@@ -80,11 +88,11 @@ This repository contains the code base for several components of the project.
 - **Auxiliary Buttons**: Configure additional physical button inputs with custom actions, momentary/latching behavior, and macro looping where supported.
 - **Headlight Perspective**: Swap left and right behavior/display perspective to match driver-side or outside-car orientation.
 - **Module Sleep and Recovery Tools**: Put the module to sleep, forget a paired module from the app, or delete saved module settings when needed.
-- Built in firmware updates for Wink Module, utilizing the Update Server and BLE.
+- Built in firmware updates for Wink Module, utilizing the Update Server and Bluetooth Classic SPP.
 
 ### Wink Module
 - Custom PCB designed by [pyroxenes](https://github.com/pyroxenes) allowing for clean integration into the Miata's headlight circuitry.
-- Powered by an ESP32-S3 MCU allowing for Coded PHY BLE communications.
+- Powered by a classic ESP32-32E MCU providing Bluetooth Classic SPP communications.
 - Plug and Play installation with no wire splicing required.
 - Open source firmware developed in C++, allowing for custom modification and community contributions.
 - Supports app-based control, OEM retractor button actions, and auxiliary button inputs.

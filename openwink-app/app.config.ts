@@ -51,21 +51,20 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       foregroundImage: "./assets/icon_british_racing_green_android.png",
       backgroundColor: "#004d26"
     },
+    permissions: [
+      "android.permission.BLUETOOTH",
+      "android.permission.BLUETOOTH_ADMIN",
+      "android.permission.BLUETOOTH_CONNECT",
+      "android.permission.BLUETOOTH_SCAN",
+      "android.permission.ACCESS_FINE_LOCATION"
+    ],
     package: variant === "development" ? "com.seasaltsaige.openwink.dev" : "com.seasaltsaige.openwink"
   },
   web: {
     favicon: "./assets/favicon.png"
   },
   plugins: [
-    [
-      "react-native-ble-plx",
-      {
-        isBackgroundEnabled: false,
-        neverForLocation: true,
-        bluetoothAlwaysPermission:
-          "OpenWink uses Bluetooth to discover, connect to, and control your vehicle's OpenWink headlight module.",
-      }
-    ],
+    "react-native-bluetooth-classic",
     "expo-font",
     [
       "expo-build-properties",

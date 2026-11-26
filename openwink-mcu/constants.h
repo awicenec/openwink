@@ -10,7 +10,7 @@ extern int OUT_PIN_RIGHT_UP;
 
 // Using Right Headlight Up Wire
 // Meaning up should be 1, down should be 0
-#define OEM_BUTTON_INPUT 9
+#define OEM_BUTTON_INPUT 0  // GPIO pin of button
 
 // Auxiliary input buttons
 // Active low, configured as pull ups
@@ -21,11 +21,11 @@ extern int OUT_PIN_RIGHT_UP;
 extern int OEM_HEADLIGHT_STATUS_RIGHT;
 extern int OEM_HEADLIGHT_STATUS_LEFT;
 
-#define FIRMWARE_VERSION "0.14.2"
+#define FIRMWARE_VERSION "BT 0.0.1"
 
 #define AUTH_TIME_MS 5000
 
-/** ---- BEGIN BLE UUID DEFINITIONS ---- **/ 
+/** ---- Logical command identifiers used by the Bluetooth Classic serial protocol ---- **/
 // Service for headlight movements
 #define WINK_SERVICE_UUID "a144c6b0-5e1a-4460-bb92-3674b2f51520"
 // Service for OTA Update + OTA Status indication
@@ -65,7 +65,7 @@ extern int OEM_HEADLIGHT_STATUS_LEFT;
 
 // END SETTINGS CHARACTERISTICS //
 
-/** ---- END BLE UUID DEFINITIONS ---- **/
+/** ---- END BT UUID DEFINITIONS ---- **/
 
 extern const std::string customButtonPressArrayDefaults[20];
 extern const int maxTimeBetween_msDefault;

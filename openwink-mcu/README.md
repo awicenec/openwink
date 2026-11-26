@@ -2,37 +2,51 @@
 
 # Open Wink Module
 
-This directory contains the firmware for the OpenWink receiver module. The module installs between the NA Miata/MX-5 headlight connectors and provides BLE control, headlight command execution, OEM retractor button actions, auxiliary button inputs, persistent settings, movement timing, and module status reporting.
+This directory contains the firmware for the OpenWink receiver module. The module installs between the NA Miata/MX-5 headlight connectors and provides Bluetooth Classic SPP control, headlight command execution, OEM retractor button actions, auxiliary button inputs, persistent settings, movement timing, and module status reporting.
 
 Please keep in mind, this directory is highly volatile. See [issue #14](https://github.com/seasaltsaige/openwink/issues/14) for more information.
 
 [![C++](https://img.shields.io/badge/c++-%2300599C.svg?style=for-the-badge&logo=c%2B%2B&logoColor=white)](https://cplusplus.com/)
 [![Espressif](https://img.shields.io/badge/espressif-E7352C.svg?style=for-the-badge&logo=espressif&logoColor=white)](https://www.espressif.com/)
-[![BLE](https://img.shields.io/badge/Bluetooth_Low_Energy-0082FC.svg?style=for-the-badge&logo=Bluetooth&logoColor=white)](https://www.bluetooth.com/learn-about-bluetooth/tech-overview/)
+[![Bluetooth Classic](https://img.shields.io/badge/Bluetooth_Classic-0082FC.svg?style=for-the-badge&logo=Bluetooth&logoColor=white)](https://www.bluetooth.com/learn-about-bluetooth/tech-overview/)
 </div>
 
 ## Getting Started
 ### Arduino IDE
 Download and install the latest version of the [Arduino IDE](https://www.arduino.cc/en/software/).
 
-- In the Library Manager, search for and install **NimBLE-Arduino**@latest.
-  - Search for the corresponding installation location, and find your *nimconfig.h* header file. Then locate the following line, and uncomment the definition.
-    ```h
-    /** @brief Un-comment to enable extended advertising */
-    // #define CONFIG_BT_NIMBLE_EXT_ADV 1
-    ```
-    The module utilizes the Coded PHY advertising protocol to try for a long and stable connection range. Though this can be hard to guarantee due to interference caused by the hood of the car.
-- In the Board Manager, search for and install **esp32**@latest.
+- The firmware uses the `BluetoothSerial` library included with the ESP32 Arduino core.
+- Pair the module in the operating system Bluetooth settings before connecting from the Android app. The module advertises as `OpenWink` and communicates over SPP using newline-delimited frames.
+- In the Board Manager, search for and install **esp32**@latest, then select a classic ESP32 board such as an ESP32-DevKit or ESP32-32E module. Do not select an ESP32-S2, ESP32-S3, or ESP32-C3 board because those variants do not provide Bluetooth Classic SPP.
 - Open the project in the IDE.
 - Connect and program the ESP module.
 
+### PlatformIO
+From this directory, compile the firmware with:
+
+```bash
+pio run
+```
+
+Connect the module and upload it with:
+
+```bash
+pio run --target upload
+```
+
+Open the serial monitor at the configured 115200 baud rate with:
+
+```bash
+pio device monitor
+```
+
 ## About the Code
 
-This firmware is responsible for the low-level behavior of the OpenWink module. It receives commands from the controller app over Bluetooth Low Energy, controls the headlight outputs, monitors button inputs, stores module settings, and reports module/headlight state back to the app.
+This firmware is responsible for the low-level behavior of the OpenWink module. It receives commands from the controller app over Bluetooth Classic SPP, controls the headlight outputs, monitors button inputs, stores module settings, and reports module/headlight state back to the app.
 
 Current module capabilities include:
 
-- **BLE Communication**: Advertises and communicates with the OpenWink controller app using Bluetooth Low Energy.
+- **Bluetooth Classic Communication**: Communicates with the OpenWink controller app using Bluetooth Classic SPP.
 - **Pairing Security**: Generates and uses a pairing key so only the paired app/device can reconnect to the module.
 - **Default Headlight Actions**: Supports left/right/both up, down, wink, blink, wave, and sleepy-eye behavior.
 - **Command Execution**: Runs commands received from the app, OEM retractor button, or auxiliary button inputs.
@@ -56,9 +70,9 @@ This code base is split up into multiple files to separate functionality and all
 
 `constants.cpp/h` contains constants and definitions that get used throughout the project files.
 
-`BLE.cpp/h` contains code which initializes and starts corresponding BLE services and characteristics.
+`BT.cpp/h` contains code which initializes and starts corresponding BT services and characteristics.
 
-`BLECallbacks.cpp/h` contains callback functions which are called when BLE characteristics are written to by the controller app.
+`BTCallbacks.h` contains shared firmware state declarations used by the Classic transport and command handlers.
 
 `ButtonHandler.cpp/h` contains code which handles interactions with the OEM retractor button, including default behavior, custom actions, press timing, and looping behavior.
 

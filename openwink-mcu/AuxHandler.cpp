@@ -2,11 +2,11 @@
 #include "AuxHandler.h"
 #include "Arduino.h"
 #include "CommandHandler.h"
-#include "BLECallbacks.h"
+#include "BTCallbacks.h"
 #include "ButtonHandler.h"
 #include "driver/gpio.h" 
 #include "constants.h"
-#include "BLE.h"
+#include "BT.h"
 #include "MainFunctions.h"
 #include <string>
 
@@ -148,7 +148,7 @@ void handleAuxFunction(string response, int aux) {
         wasSleepy = true;
     }
 
-    BLE::setBusy(true);
+    BT::setBusy(true);
 
     switch (parsed) {
     case 2:
@@ -185,7 +185,7 @@ void handleAuxFunction(string response, int aux) {
         else
           rightDown();
         setAllOff();
-        BLE::updateHeadlightChars();
+        BT::updateHeadlightChars();
       }
       waveHeadlights(WAVE_START_SIDE::LEFT);
       break;
@@ -197,7 +197,7 @@ void handleAuxFunction(string response, int aux) {
         else
           leftDown();
         setAllOff();
-        BLE::updateHeadlightChars();
+        BT::updateHeadlightChars();
       }
       waveHeadlights(WAVE_START_SIDE::RIGHT);
       break;
@@ -209,8 +209,8 @@ void handleAuxFunction(string response, int aux) {
       
     setAllOff();
 
-    BLE::updateHeadlightChars();
-    BLE::setBusy(false);
+    BT::updateHeadlightChars();
+    BT::setBusy(false);
   } else {
     if (aux == 1 && AuxHandler::getAuxLoop(1))
       CommandHandler::custom_command_loop = true;

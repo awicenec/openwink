@@ -4,8 +4,8 @@
 #include "ButtonHandler.h"
 #include "constants.h"
 #include "Storage.h"
-#include "BLE.h"
-#include "BLECallbacks.h"
+#include "BT.h"
+#include "BTCallbacks.h"
 
 bool isSleepy() {
   if ((leftStatus != 0 && leftStatus != 1) || (rightStatus != 0 && rightStatus != 1))
@@ -27,7 +27,7 @@ void sleepyEye(bool leftSet, bool rightSet) {
   }
   // if (isSleepy()) return;
 
-  BLE::setBusy(true);
+  BT::setBusy(true);
 
   // Used to ignore for timing
   ButtonHandler::setIsSleepyCommand(true);
@@ -77,8 +77,8 @@ void sleepyEye(bool leftSet, bool rightSet) {
     rightStatus = rightSleepyValue + 10;
 
   ButtonHandler::setIsSleepyCommand(false);
-  BLE::updateHeadlightChars();
-  BLE::setBusy(false);
+  BT::updateHeadlightChars();
+  BT::setBusy(false);
 }
 
 void sleepyReset(bool leftSet, bool rightSet) {
@@ -86,7 +86,7 @@ void sleepyReset(bool leftSet, bool rightSet) {
   if (!isSleepy()) return;
 
   ButtonHandler::setIsSleepyCommand(true);
-  BLE::setBusy(true);
+  BT::setBusy(true);
 
   double percentageToUpLeft = 1 - (leftSleepyValue / 100);
   double percentageToUpRight = 1 - (rightSleepyValue / 100);
@@ -126,8 +126,8 @@ void sleepyReset(bool leftSet, bool rightSet) {
     rightStatus = 1;
 
   ButtonHandler::setIsSleepyCommand(false);
-  BLE::updateHeadlightChars();
-  BLE::setBusy(false);
+  BT::updateHeadlightChars();
+  BT::setBusy(false);
 }
 
 // Both
@@ -151,7 +151,7 @@ void bothUp() {
   rightStatus = 1;
 
   while (ButtonHandler::isBusy()) {};
-  BLE::updateHeadlightChars();
+  BT::updateHeadlightChars();
 }
 
 void bothDown() {
@@ -174,7 +174,7 @@ void bothDown() {
   rightStatus = 0;
 
   while (ButtonHandler::isBusy()) {};
-  BLE::updateHeadlightChars();
+  BT::updateHeadlightChars();
 }
 
 void bothBlink() {
@@ -207,7 +207,7 @@ void bothBlink() {
 
 
   while (ButtonHandler::isBusy()) {}
-  BLE::updateHeadlightChars();
+  BT::updateHeadlightChars();
 
 
   ButtonHandler::setBusy(true);
@@ -236,7 +236,7 @@ void bothBlink() {
   }
 
   while (ButtonHandler::isBusy()) {}
-  BLE::updateHeadlightChars();
+  BT::updateHeadlightChars();
 }
 
 void bothSwap() {
@@ -268,7 +268,7 @@ void bothSwap() {
   }
 
   while (ButtonHandler::isBusy()) {}
-  BLE::updateHeadlightChars();
+  BT::updateHeadlightChars();
 }
 
 
@@ -283,7 +283,7 @@ void leftUp() {
     leftStatus = 1;
   }
   while (ButtonHandler::isBusy()) {}
-  BLE::updateHeadlightChars();
+  BT::updateHeadlightChars();
 }
 
 void leftDown() {
@@ -296,7 +296,7 @@ void leftDown() {
     leftStatus = 0;
   }
   while (ButtonHandler::isBusy()) {}
-  BLE::updateHeadlightChars();
+  BT::updateHeadlightChars();
 }
 
 void leftWink() {
@@ -315,7 +315,7 @@ void leftWink() {
   }
 
   while (ButtonHandler::isBusy()) {}
-  BLE::updateHeadlightChars();
+  BT::updateHeadlightChars();
 
 
   ButtonHandler::setBusy(true);
@@ -331,7 +331,7 @@ void leftWink() {
     leftStatus = 0;
   }
   while (ButtonHandler::isBusy()) {}
-  BLE::updateHeadlightChars();
+  BT::updateHeadlightChars();
 }
 
 // Right
@@ -345,7 +345,7 @@ void rightUp() {
     rightStatus = 1;
   }
   while (ButtonHandler::isBusy()) {}
-  BLE::updateHeadlightChars();
+  BT::updateHeadlightChars();
 }
 
 void rightDown() {
@@ -358,7 +358,7 @@ void rightDown() {
     rightStatus = 0;
   }
   while (ButtonHandler::isBusy()) {}
-  BLE::updateHeadlightChars();
+  BT::updateHeadlightChars();
 }
 
 void rightWink() {
@@ -376,7 +376,7 @@ void rightWink() {
   }
 
   while (ButtonHandler::isBusy()) {}
-  BLE::updateHeadlightChars();
+  BT::updateHeadlightChars();
 
   ButtonHandler::setBusy(true);
   ButtonHandler::rightMoving = true;
@@ -391,7 +391,7 @@ void rightWink() {
     rightStatus = 0;
   }
   while (ButtonHandler::isBusy()) {}
-  BLE::updateHeadlightChars();
+  BT::updateHeadlightChars();
 }
 
 
@@ -481,7 +481,7 @@ void waveHeadlights(WAVE_START_SIDE side) {
           waveSetStatus(STRT_SIDE, (dir ? (headlightMultiplier * 100) : ((1.0 - headlightMultiplier) * 100) + 10));
           startMovement(OPP_SIDE);
 
-          BLE::updateHeadlightChars();
+          BT::updateHeadlightChars();
 
           waveState = RETURN_SIDE;
           waveTimer = 0;
@@ -497,7 +497,7 @@ void waveHeadlights(WAVE_START_SIDE side) {
           waveSetStatus(STRT_SIDE, dir);
           startMovement(STRT_SIDE);
 
-          BLE::updateHeadlightChars();
+          BT::updateHeadlightChars();
           waveState = RETURN_OPP;
         }
         break;
@@ -511,7 +511,7 @@ void waveHeadlights(WAVE_START_SIDE side) {
           waveSetStatus(OPP_SIDE, dir);
           startMovement(OPP_SIDE);
 
-          BLE::updateHeadlightChars();
+          BT::updateHeadlightChars();
           waveState = DONE_SIDE;
         }
         break;
@@ -525,7 +525,7 @@ void waveHeadlights(WAVE_START_SIDE side) {
           waveSetStatus(STRT_SIDE, !dir);
 
           waveState = DONE_OPP;
-          BLE::updateHeadlightChars();
+          BT::updateHeadlightChars();
         }
         break;
 
@@ -538,7 +538,7 @@ void waveHeadlights(WAVE_START_SIDE side) {
           waveSetStatus(OPP_SIDE, !dir);
 
           waveState = FINISH;
-          BLE::updateHeadlightChars();
+          BT::updateHeadlightChars();
         }
         break;
     }

@@ -22,7 +22,7 @@ private:
 public:
   static unsigned long mainTimer;
 
-  // Used for up/down actions (or blinks) --- any action which results in complete movement baseically
+  // Used for up/down actions (or blinks) --- any action which results in complete movement basically
   static unsigned long leftTimer;
   static unsigned long rightTimer;
 
