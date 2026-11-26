@@ -67,6 +67,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   },
   plugins: [
     "expo-font",
+    "./Plugins/WithJavaCompilerCompat",
     [
       "expo-build-properties",
       {
@@ -75,7 +76,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
           targetSdkVersion: 35,
           enableMinifyInReleaseBuilds: true,
           enableShrinkResourcesInReleaseBuilds: true,
-          useLegacyPackaging: variant !== "production"
+          useLegacyPackaging: variant !== "production",
+          kotlinVersion: "1.8.0"
         },
         ios: {
           deploymentTarget: "16.4"
