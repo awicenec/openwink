@@ -79,6 +79,7 @@
     "@types/react": "^19.3.3",
     "@types/react-native-base64": "^0.2.2",
     "dotenv": "^17.2.2",
+    "react-native-nitro-modules": "^0.37.2",
     "ts-node": "^10.9.2",
     "typescript": "^6.0.3"
   },
