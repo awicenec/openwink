@@ -16,7 +16,7 @@ import {
   MainHeader
 } from "../../Components";
 import { useColorTheme } from "../../hooks/useColorTheme";
-import { useBleConnection } from "../../Providers/BleConnectionProvider";
+import { useClassicConnection } from "../../Providers/ClassicConnectionProvider";
 
 import {
   useUpdateManager,
@@ -24,11 +24,11 @@ import {
   ERROR_TYPE,
   UPDATE_STATUS,
 } from "../../hooks/useUpdateManager";
-import { useBleMonitor } from "../../Providers/BleMonitorProvider";
+import { useClassicMonitor } from "../../Providers/ClassicMonitorProvider";
 import { OTA } from "../../helper/Handlers/OTA";
 import { Onboarding } from "../Onboarding/Onboarding";
 import { UpdatingStatus } from "../../helper/Types";
-import { useBleCommand } from "../../Providers/BleCommandProvider";
+import { useClassicCommand } from "../../Providers/ClassicCommandProvider";
 
 export function Home() {
 
@@ -44,7 +44,7 @@ export function Home() {
 
   const [onboardingDone, setOnboardingDone] = useState(true);
 
-  const { updateFirmwareVersion, updatingStatus } = useBleMonitor();
+  const { updateFirmwareVersion, updatingStatus } = useClassicMonitor();
 
   const {
     disconnect: disconnectFromModule,
@@ -54,14 +54,14 @@ export function Home() {
     isConnected,
     requestPermissions,
     scanForModule,
-  } = useBleConnection();
+  } = useClassicConnection();
 
   const {
     setSleepyEyeValues,
     setOEMButtonStatus,
     updateButtonDelay,
     updateWaveDelayMulti,
-  } = useBleCommand();
+  } = useClassicCommand();
 
   const {
     updateStatus,

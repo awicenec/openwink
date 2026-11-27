@@ -1,12 +1,12 @@
 import { Text, View } from "react-native";
 import { AccordionDropdown, MiataHeadlights } from "../../../../Components";
 import { useColorTheme } from "../../../../hooks/useColorTheme";
-import { useBleMonitor } from "../../../../Providers/BleMonitorProvider";
+import { useClassicMonitor } from "../../../../Providers/ClassicMonitorProvider";
 import { SleepyQuickAdjustSVG, SleepyEyeSVG } from "../../../../Components/SVG";
 
 export function SleepyEye() {
   const { colorTheme } = useColorTheme();
-  const { leftSleepyEye, rightSleepyEye } = useBleMonitor();
+  const { leftSleepyEye, rightSleepyEye } = useClassicMonitor();
 
   return (
     <AccordionDropdown

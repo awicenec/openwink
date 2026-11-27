@@ -33,7 +33,7 @@ import { OTA } from "../helper/Handlers/OTA";
 
 const MAX_DEBUG_LOGS = 500;
 
-export type BleMonitorContextType = {
+export type ClassicMonitorContextType = {
   // isConnected: boolean;
   headlightsBusy: boolean;
   isSleepyEyeActive: boolean;
@@ -92,17 +92,17 @@ export type BleMonitorContextType = {
   refreshMonitorStatus: () => Promise<void>;
 };
 
-export const BleMonitorContext = createContext<BleMonitorContextType | null>(null);
+export const ClassicMonitorContext = createContext<ClassicMonitorContextType | null>(null);
 
-export const useBleMonitor = () => {
-  const context = useContext(BleMonitorContext);
+export const useClassicMonitor = () => {
+  const context = useContext(ClassicMonitorContext);
   if (!context) {
-    throw new Error("useBleMonitor must be used within BleMonitorProvider");
+    throw new Error("useClassicMonitor must be used within ClassicMonitorProvider");
   }
   return context;
 };
 
-export const BleMonitorProvider: React.FC<{ children: React.ReactNode }> = ({
+export const ClassicMonitorProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
   // Characteristic states
@@ -826,7 +826,7 @@ export const BleMonitorProvider: React.FC<{ children: React.ReactNode }> = ({
     (leftStatus !== 0 && leftStatus !== 1) ||
     (rightStatus !== 0 && rightStatus !== 1);
 
-  const value: BleMonitorContextType = {
+  const value: ClassicMonitorContextType = {
     // isConnected,
     headlightsBusy,
     isSleepyEyeActive,
@@ -880,8 +880,8 @@ export const BleMonitorProvider: React.FC<{ children: React.ReactNode }> = ({
   };
 
   return (
-    <BleMonitorContext.Provider value={value}>
+    <ClassicMonitorContext.Provider value={value}>
       {children}
-    </BleMonitorContext.Provider>
+    </ClassicMonitorContext.Provider>
   );
 };

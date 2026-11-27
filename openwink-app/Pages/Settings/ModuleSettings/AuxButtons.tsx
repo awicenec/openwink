@@ -3,10 +3,10 @@ import { AuxSettingsModal, HeaderWithBackButton, SettingsToolbar, UnsavedChanges
 import { useNavigation, useRoute } from "@react-navigation/native";
 import { Pressable, Text, View } from "react-native";
 import { useCallback, useEffect, useState } from "react";
-import { useBleMonitor } from "../../../Providers/BleMonitorProvider";
-import { useBleCommand } from "../../../Providers/BleCommandProvider";
+import { useClassicMonitor } from "../../../Providers/ClassicMonitorProvider";
+import { useClassicCommand } from "../../../Providers/ClassicCommandProvider";
 import ToggleSwitch from "toggle-switch-react-native";
-import { useBleConnection } from "../../../Providers/BleConnectionProvider";
+import { useClassicConnection } from "../../../Providers/ClassicConnectionProvider";
 import Tooltip from "react-native-walkthrough-tooltip";
 import IonIcons from "@expo/vector-icons/Ionicons";
 import { AUX_ID, AUX_SWITCH_TYPE, CustomCommandStore } from "../../../Storage";
@@ -17,11 +17,11 @@ export function AuxButtons() {
   const { theme, colorTheme } = useColorTheme();
   const route = useRoute();
 
-  const { isConnected } = useBleConnection();
+  const { isConnected } = useClassicConnection();
   // const isConnected = true;
   // const auxiliaryButtonsEnabled = true;
-  const { auxiliaryButtonsEnabled, aux1Action, aux2Action, aux1Loop, aux2Loop, aux1Type, aux2Type } = useBleMonitor();
-  const { setAuxButton, setAuxiliaryButtonStatus } = useBleCommand();
+  const { auxiliaryButtonsEnabled, aux1Action, aux2Action, aux1Loop, aux2Loop, aux1Type, aux2Type } = useClassicMonitor();
+  const { setAuxButton, setAuxiliaryButtonStatus } = useClassicCommand();
 
   //@ts-ignore
   const { back, backHumanReadable } = route.params;

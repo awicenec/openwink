@@ -4,9 +4,9 @@ import { ATT_HEADER_SIZE } from "../helper/Constants";
 import { sleep } from "../helper/Functions";
 import { AppOTA, AppUpdateInfo } from "../helper/Handlers/App";
 import { OTA } from "../helper/Handlers/OTA";
-import { useBleConnection } from "../Providers/BleConnectionProvider";
+import { useClassicConnection } from "../Providers/ClassicConnectionProvider";
 import { useOtaUpdate } from "../Providers/OTAUpdateProvider";
-import { useBleMonitor } from "../Providers/BleMonitorProvider";
+import { useClassicMonitor } from "../Providers/ClassicMonitorProvider";
 import { UpdatingStatus } from "../helper/Types";
 
 export enum UPDATE_STATUS {
@@ -44,8 +44,8 @@ export const useUpdateManager = (): UpdateManagerReturnType => {
   const { sendOTAChunk, sendOTAComplete, startOTAService } =
     useOtaUpdate();
 
-  const { isConnected, device } = useBleConnection();
-  const { updatingStatus } = useBleMonitor();
+  const { isConnected, device } = useClassicConnection();
+  const { updatingStatus } = useClassicMonitor();
 
   const [updateStatus, setUpdateStatus] = useState(UPDATE_STATUS.IDLE);
   const [error, setError] = useState(ERROR_TYPE.ERR_NONE);

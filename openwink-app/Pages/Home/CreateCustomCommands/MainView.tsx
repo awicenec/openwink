@@ -9,7 +9,7 @@ import { useColorTheme } from "../../../hooks/useColorTheme";
 import { HeaderWithBackButton, SearchBarFilter, CustomCommand } from "../../../Components";
 import { ModifyType } from "./ModifyView";
 import { CommandOutput } from "../../../helper/Types";
-import { useBleMonitor } from "../../../Providers/BleMonitorProvider";
+import { useClassicMonitor } from "../../../Providers/ClassicMonitorProvider";
 
 interface IMainViewProps {
   setModifyType: (type: ModifyType) => void;
@@ -20,7 +20,7 @@ const FILTERS = ["Delay", ...DefaultCommandValueEnglish] as const;
 
 export function MainView({ setModifyType, setEditCommandName }: IMainViewProps) {
   const { theme, colorTheme } = useColorTheme();
-  const { setAux1Action, setAux2Action } = useBleMonitor();
+  const { setAux1Action, setAux2Action } = useClassicMonitor();
   const route = useRoute();
   //@ts-ignore
   const { back } = route.params;

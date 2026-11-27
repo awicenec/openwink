@@ -19,11 +19,11 @@ import {
 } from '../Storage';
 import { bytesToBase64, encodeButtonBinding, encodeCustomCommandSequence, sleep } from '../helper/Functions';
 import { ButtonBehaviors, CommandInput, CommandOutput, CustomButtonAction, Presses } from '../helper/Types';
-import { useBleConnection } from './BleConnectionProvider';
-import { useBleMonitor } from './BleMonitorProvider';
+import { useClassicConnection } from './ClassicConnectionProvider';
+import { useClassicMonitor } from './ClassicMonitorProvider';
 import { HeadlightOrientationStore } from '../Storage/HeadlightOrientationStore';
 
-export type BleCommandContextType = {
+export type ClassicCommandContextType = {
   // Command execution
   sendDefaultCommand: (command: DefaultCommandValue) => Promise<void>;
   sendCustomCommand: (name: string | undefined, commandSequence: CommandInput[], looped: boolean) => Promise<void>;
@@ -55,12 +55,12 @@ export type BleCommandContextType = {
   activeCommandName: string | null;
 };
 
-export const BleCommandContext = createContext<BleCommandContextType | null>(null);
+export const ClassicCommandContext = createContext<ClassicCommandContextType | null>(null);
 
-export const useBleCommand = () => {
-  const context = useContext(BleCommandContext);
+export const useClassicCommand = () => {
+  const context = useContext(ClassicCommandContext);
   if (!context) {
-    throw new Error('useBleCommand must be used within BleCommandProvider');
+    throw new Error('useClassicCommand must be used within ClassicCommandProvider');
   }
   return context;
 };
@@ -69,8 +69,8 @@ export const useBleCommand = () => {
 const COMMAND_BUFFER_DELAY = 75;
 const WRITE_OPERATION_DELAY = 20;
 
-export const BleCommandProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { device, disconnect } = useBleConnection();
+export const ClassicCommandProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { device, disconnect } = useClassicConnection();
   const {
     headlightsBusy,
     isSleepyEyeActive,
@@ -94,7 +94,7 @@ export const BleCommandProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     setAux2Type,
     setDebugLevel,
     // 
-  } = useBleMonitor();
+  } = useClassicMonitor();
 
 
 
@@ -725,7 +725,7 @@ export const BleCommandProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     [device, setDebugLevel],
   );
 
-  const value: BleCommandContextType = {
+  const value: ClassicCommandContextType = {
     sendDefaultCommand,
     sendCustomCommand,
     customCommandInterrupt,
@@ -746,5 +746,5 @@ export const BleCommandProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     activeCommandName,
   };
 
-  return <BleCommandContext.Provider value={value}>{children}</BleCommandContext.Provider>;
+  return <ClassicCommandContext.Provider value={value}>{children}</ClassicCommandContext.Provider>;
 };

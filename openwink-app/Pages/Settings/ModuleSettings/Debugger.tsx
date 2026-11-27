@@ -12,9 +12,9 @@ import { HeaderWithBackButton, SearchBarFilter, SettingsToolbar, TooltipHeader }
 import { DebugLevel, DebugLevelLabels } from "../../../helper/Constants";
 import { DebugLogEntry } from "../../../helper/Types";
 import { useColorTheme } from "../../../hooks/useColorTheme";
-import { useBleConnection } from "../../../Providers/BleConnectionProvider";
-import { useBleMonitor } from "../../../Providers/BleMonitorProvider";
-import { useBleCommand } from "../../../Providers/BleCommandProvider";
+import { useClassicConnection } from "../../../Providers/ClassicConnectionProvider";
+import { useClassicMonitor } from "../../../Providers/ClassicMonitorProvider";
+import { useClassicCommand } from "../../../Providers/ClassicCommandProvider";
 
 const LEVEL_OPTIONS: Array<{
   level: DebugLevel;
@@ -88,9 +88,9 @@ export function Debugger() {
 
   const { colorTheme, theme } = useColorTheme();
 
-  const { isConnected } = useBleConnection();
-  const { debugLevel, debugLogs, clearDebugLogs } = useBleMonitor();
-  const { setModuleDebugLevel } = useBleCommand();
+  const { isConnected } = useClassicConnection();
+  const { debugLevel, debugLogs, clearDebugLogs } = useClassicMonitor();
+  const { setModuleDebugLevel } = useClassicCommand();
 
   const route = useRoute();
   //@ts-ignore

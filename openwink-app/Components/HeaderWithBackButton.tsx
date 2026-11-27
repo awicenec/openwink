@@ -2,8 +2,8 @@ import { ActivityIndicator, Pressable, Text, TextStyle, View } from "react-nativ
 import { useNavigation } from "@react-navigation/native";
 import IonIcons from "@expo/vector-icons/Ionicons";
 import { useColorTheme } from "../hooks/useColorTheme";
-import { useBleConnection } from "../Providers/BleConnectionProvider";
-import { useBleMonitor } from "../Providers/BleMonitorProvider";
+import { useClassicConnection } from "../Providers/ClassicConnectionProvider";
+import { useClassicMonitor } from "../Providers/ClassicMonitorProvider";
 
 interface IHeaderWithBackButtonProps {
   backText: string;
@@ -16,7 +16,7 @@ interface IHeaderWithBackButtonProps {
 
 export function HeaderWithBackButton({ pressAction, backText, headerText, headerTextStyle, deviceStatus }: IHeaderWithBackButtonProps) {
   const { theme, colorTheme } = useColorTheme();
-  const { isConnecting, isScanning, isConnected } = useBleConnection();
+  const { isConnecting, isScanning, isConnected } = useClassicConnection();
   const navigation = useNavigation();
 
   return (

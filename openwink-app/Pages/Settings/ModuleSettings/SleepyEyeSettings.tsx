@@ -6,9 +6,9 @@ import VerticalSlider from "rn-vertical-slider-matyno";
 
 import { TooltipHeader, HeaderWithBackButton, MiataHeadlights, SettingsToolbar } from "../../../Components";
 import { useColorTheme } from "../../../hooks/useColorTheme";
-import { useBleMonitor } from "../../../Providers/BleMonitorProvider";
-import { useBleCommand } from "../../../Providers/BleCommandProvider";
-import { useBleConnection } from "../../../Providers/BleConnectionProvider";
+import { useClassicMonitor } from "../../../Providers/ClassicMonitorProvider";
+import { useClassicCommand } from "../../../Providers/ClassicCommandProvider";
+import { useClassicConnection } from "../../../Providers/ClassicConnectionProvider";
 import MaterialDesignIcons from "@react-native-vector-icons/material-design-icons";
 import Animated, { useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from "react-native-reanimated";
 import Tooltip from "react-native-walkthrough-tooltip";
@@ -21,7 +21,7 @@ export function SleepyEyeSettings() {
 
   const {
     isConnected
-  } = useBleConnection();
+  } = useClassicConnection();
 
   const {
     leftStatus,
@@ -29,11 +29,11 @@ export function SleepyEyeSettings() {
     leftSleepyEye,
     rightSleepyEye,
     leftRightSwapped,
-  } = useBleMonitor();
+  } = useClassicMonitor();
 
   const {
     setSleepyEyeValues,
-  } = useBleCommand();
+  } = useClassicCommand();
 
   const route = useRoute();
   //@ts-ignore

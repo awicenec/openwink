@@ -3,7 +3,7 @@ import { useColorTheme } from "../../../hooks/useColorTheme";
 import { cancelAnimation, Easing, useAnimatedReaction, useSharedValue, withDelay, withRepeat, withSequence, withTiming } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 import { useCallback, useEffect, useState } from "react";
-import { useBleMonitor } from "../../../Providers/BleMonitorProvider";
+import { useClassicMonitor } from "../../../Providers/ClassicMonitorProvider";
 import { MiataHeadlights } from "../../../Components";
 import LinearGradient from "react-native-linear-gradient";
 
@@ -13,7 +13,7 @@ import LinearGradient from "react-native-linear-gradient";
 export function WaveSleepy() {
   const { colorTheme, theme } = useColorTheme();
 
-  const { leftMoveTime, rightMoveTime } = useBleMonitor();
+  const { leftMoveTime, rightMoveTime } = useClassicMonitor();
 
   const isMounted = useSharedValue(true);
   const leftWaveStatus = useSharedValue(100);

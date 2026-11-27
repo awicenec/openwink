@@ -13,10 +13,10 @@ import {
 import { CustomCommandStore } from "../../Storage";
 import { DefaultCommandValueEnglish } from "../../helper/Constants";
 import { useColorTheme } from "../../hooks/useColorTheme";
-import { useBleMonitor } from "../../Providers/BleMonitorProvider";
-import { useBleCommand } from "../../Providers/BleCommandProvider";
+import { useClassicMonitor } from "../../Providers/ClassicMonitorProvider";
+import { useClassicCommand } from "../../Providers/ClassicCommandProvider";
 import { MiataHeadlights } from "../../Components";
-import { useBleConnection } from "../../Providers/BleConnectionProvider";
+import { useClassicConnection } from "../../Providers/ClassicConnectionProvider";
 import { CommandOutput } from "../../helper/Types";
 import ToggleSwitch from "toggle-switch-react-native";
 
@@ -34,16 +34,16 @@ export function CustomCommands() {
 
   const {
     isConnected
-  } = useBleConnection();
+  } = useClassicConnection();
 
   const {
     headlightsBusy,
     leftStatus,
     rightStatus
-  } = useBleMonitor();
+  } = useClassicMonitor();
 
   const { activeCommandName, customCommandInterrupt, sendCustomCommand } =
-    useBleCommand();
+    useClassicCommand();
 
   const [commands, setCommands] = useState<CommandOutput[]>([]);
   const [filteredCommands, setFilteredCommands] = useState<CommandOutput[]>([]);

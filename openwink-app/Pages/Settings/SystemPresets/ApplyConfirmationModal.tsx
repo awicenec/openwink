@@ -7,8 +7,8 @@ import { useState } from "react";
 import Tooltip from "react-native-walkthrough-tooltip";
 import IonIcons from "@expo/vector-icons/Ionicons";
 import Toast from "react-native-toast-message";
-import { useBleConnection } from "../../../Providers/BleConnectionProvider";
-import { useBleMonitor } from "../../../Providers/BleMonitorProvider";
+import { useClassicConnection } from "../../../Providers/ClassicConnectionProvider";
+import { useClassicMonitor } from "../../../Providers/ClassicMonitorProvider";
 import { getDevicePasskey } from "../../../helper/Functions";
 
 interface IApplyConfirmationModal {
@@ -21,8 +21,8 @@ export const ApplyConfirmationModal = (props: IApplyConfirmationModal) => {
 
   const { colorTheme, theme, refreshTheme } = useColorTheme();
 
-  const { updateProfile, disconnect, isConnected, mac, refreshConnection } = useBleConnection();
-  const { refreshMonitorStatus } = useBleMonitor();
+  const { updateProfile, disconnect, isConnected, mac, refreshConnection } = useClassicConnection();
+  const { refreshMonitorStatus } = useClassicMonitor();
 
   const [applyAsNew, setApplyAsNew] = useState(false);
   const [applyTooltipOpen, setApplyTooltipOpen] = useState(false);

@@ -1,12 +1,12 @@
 import { ActivityIndicator, Linking, Modal, Pressable, Text, View } from "react-native";
 import { useColorTheme } from "../hooks/useColorTheme";
-import { useBleMonitor } from "../Providers/BleMonitorProvider";
+import { useClassicMonitor } from "../Providers/ClassicMonitorProvider";
 import { ModalBlurBackground } from "./ModalBlurBackground";
 import { useCallback, useEffect, useState } from "react";
 import IonIcons from "@expo/vector-icons/Ionicons";
 import { ERROR_TYPE, UPDATE_STATUS, UpdateData, useUpdateManager } from "../hooks/useUpdateManager";
 import { OTA } from "../helper/Handlers/OTA";
-import { useBleConnection } from "../Providers/BleConnectionProvider";
+import { useClassicConnection } from "../Providers/ClassicConnectionProvider";
 import { AutoConnectStore } from "../Storage";
 import { compareVersions, getRunningAppVersion, sleep } from "../helper/Functions";
 import { useFocusEffect } from "@react-navigation/native";
@@ -36,8 +36,8 @@ export function ModuleUpdateModal({
 
 
   const { colorTheme, theme } = useColorTheme();
-  const { updateProgress, updatingStatus, firmwareVersion } = useBleMonitor();
-  const { isConnected, isConnecting, isScanning, scanForModule, disconnect } = useBleConnection();
+  const { updateProgress, updatingStatus, firmwareVersion } = useClassicMonitor();
+  const { isConnected, isConnecting, isScanning, scanForModule, disconnect } = useClassicConnection();
   const { startUpdate, updateStatus, error } = useUpdateManager();
 
   const [modalState, setModalState] = useState(ModalState.DESCRIPTION);

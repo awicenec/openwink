@@ -1,9 +1,9 @@
 import { View } from "react-native";
 import Miata from "./Miata";
-import { useBleMonitor } from "../../Providers/BleMonitorProvider";
+import { useClassicMonitor } from "../../Providers/ClassicMonitorProvider";
 import { useColorTheme } from "../../hooks/useColorTheme";
 import { Headlight } from "./Headlight";
-import { useBleCommand } from "../../Providers/BleCommandProvider";
+import { useClassicCommand } from "../../Providers/ClassicCommandProvider";
 
 interface IMiataHeadlightsParams {
   leftStatus: number;
@@ -26,7 +26,7 @@ export const MiataHeadlights = ({
   const { themeName, colorTheme } = useColorTheme();
   const {
     leftRightSwapped
-  } = useBleMonitor();
+  } = useClassicMonitor();
 
   const statusToPercent = (headlightStatus: number) => {
     if (headlightStatus === 0) return 0; // Closed

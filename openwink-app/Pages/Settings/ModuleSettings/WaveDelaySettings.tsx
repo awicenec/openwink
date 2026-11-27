@@ -6,9 +6,9 @@ import RangeSlider from "react-native-sticky-range-slider";
 
 import { TooltipHeader, HeaderWithBackButton, MiataHeadlights, SettingsToolbar } from "../../../Components";
 import { useColorTheme } from "../../../hooks/useColorTheme";
-import { useBleCommand } from "../../../Providers/BleCommandProvider";
-import { useBleMonitor } from "../../../Providers/BleMonitorProvider";
-import { useBleConnection } from "../../../Providers/BleConnectionProvider";
+import { useClassicCommand } from "../../../Providers/ClassicCommandProvider";
+import { useClassicMonitor } from "../../../Providers/ClassicMonitorProvider";
+import { useClassicConnection } from "../../../Providers/ClassicConnectionProvider";
 import { cancelAnimation, Easing, useAnimatedReaction, useSharedValue, withDelay, withSequence, withTiming } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 
@@ -20,16 +20,16 @@ export function WaveDelaySettings() {
 
   const { colorTheme, theme } = useColorTheme();
 
-  const { updateWaveDelayMulti } = useBleCommand();
+  const { updateWaveDelayMulti } = useClassicCommand();
   const {
     waveDelayMulti,
     leftMoveTime,
     rightMoveTime
-  } = useBleMonitor();
+  } = useClassicMonitor();
 
   const {
     isConnected
-  } = useBleConnection();
+  } = useClassicConnection();
 
   const navigation = useNavigation();
   const route = useRoute();

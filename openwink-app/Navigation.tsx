@@ -26,7 +26,7 @@ import {
   Debugger,
 } from "./Pages";
 import Toast, { BaseToast, ToastConfig, ToastConfigParams } from "react-native-toast-message";
-import { useBleConnection } from "./Providers/BleConnectionProvider";
+import { useClassicConnection } from "./Providers/ClassicConnectionProvider";
 
 const Tab = createBottomTabNavigator();
 
@@ -269,7 +269,7 @@ export function AppNavigator() {
     )
   }
 
-  const { disconnect: disconnectFromModule } = useBleConnection();
+  const { disconnect: disconnectFromModule } = useClassicConnection();
   useEffect(() => {
     return () => { disconnectFromModule() };
   }, []);

@@ -1,8 +1,8 @@
 import { createContext, useCallback, useContext } from "react";
-import { useBleConnection } from "./BleConnectionProvider";
+import { useClassicConnection } from "./ClassicConnectionProvider";
 import { ATT_HEADER_SIZE, getBLEDescriptors, OTAControlCommand } from "../helper/Constants";
 import { bytesToBase64, sleep } from "../helper/Functions";
-import { useBleMonitor } from "./BleMonitorProvider";
+import { useClassicMonitor } from "./ClassicMonitorProvider";
 
 type OTAUpdateContextType = {
   startOTAService: (otaSize: number) => Promise<boolean>;
@@ -23,8 +23,8 @@ export const useOtaUpdate = () => {
 
 export const OTAUpdateProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 
-  const { device } = useBleConnection();
-  const { updatingStatus } = useBleMonitor();
+  const { device } = useClassicConnection();
+  const { updatingStatus } = useClassicMonitor();
 
   // Start OTA firmware update service with atomic [OTA_CTRL_START, size_le_u32] packet
   const startOTAService = useCallback(

@@ -4,13 +4,13 @@ import { MiataHeadlights } from "../../../Components";
 import { useCallback, useEffect, useState } from "react";
 import { cancelAnimation, Easing, useAnimatedReaction, useSharedValue, withDelay, withRepeat, withSequence, withTiming } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
-import { useBleMonitor } from "../../../Providers/BleMonitorProvider";
+import { useClassicMonitor } from "../../../Providers/ClassicMonitorProvider";
 import LinearGradient from "react-native-linear-gradient";
 
 export function Landing() {
   const { colorTheme, theme } = useColorTheme();
 
-  const { leftMoveTime, rightMoveTime } = useBleMonitor();
+  const { leftMoveTime, rightMoveTime } = useClassicMonitor();
 
   const isMounted = useSharedValue(true);
   const leftWaveStatus = useSharedValue(100);

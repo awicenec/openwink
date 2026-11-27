@@ -8,9 +8,9 @@ import {
   MACRO_DATA,
 } from "../../helper/Constants";
 import { HeaderWithBackButton, MiataHeadlights } from "../../Components";
-import { useBleMonitor } from "../../Providers/BleMonitorProvider";
-import { useBleCommand } from "../../Providers/BleCommandProvider";
-import { useBleConnection } from "../../Providers/BleConnectionProvider";
+import { useClassicMonitor } from "../../Providers/ClassicMonitorProvider";
+import { useClassicCommand } from "../../Providers/ClassicCommandProvider";
+import { useClassicConnection } from "../../Providers/ClassicConnectionProvider";
 import { ScrollView } from "react-native-gesture-handler";
 
 type ParamList = {
@@ -29,20 +29,20 @@ export function StandardCommands() {
 
   const {
     isConnected: deviceConnected
-  } = useBleConnection();
+  } = useClassicConnection();
 
   const {
     sendDefaultCommand,
     sendSleepyEye,
     sendSyncCommand,
-  } = useBleCommand();
+  } = useClassicCommand();
 
   const {
     headlightsBusy,
     isSleepyEyeActive,
     leftStatus,
     rightStatus,
-  } = useBleMonitor();
+  } = useClassicMonitor();
 
   const canSendMainCommands =
     deviceConnected && !headlightsBusy;

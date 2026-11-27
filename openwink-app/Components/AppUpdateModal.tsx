@@ -4,7 +4,7 @@ import IonIcons from "@expo/vector-icons/Ionicons";
 import Toast from "react-native-toast-message";
 
 import { useColorTheme } from "../hooks/useColorTheme";
-import { useBleMonitor } from "../Providers/BleMonitorProvider";
+import { useClassicMonitor } from "../Providers/ClassicMonitorProvider";
 import { ModalBlurBackground } from "./ModalBlurBackground";
 import { ERROR_TYPE, UPDATE_STATUS } from "../hooks/useUpdateManager";
 import { AppUpdateInfo } from "../helper/Handlers/App";
@@ -37,7 +37,7 @@ export function AppUpdateModal({
   close,
 }: IAppUpdateModal) {
   const { colorTheme } = useColorTheme();
-  const { firmwareVersion } = useBleMonitor();
+  const { firmwareVersion } = useClassicMonitor();
 
   const [modalState, setModalState] = useState(ModalState.DESCRIPTION);
 

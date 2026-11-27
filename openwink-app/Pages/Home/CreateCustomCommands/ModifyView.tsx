@@ -22,9 +22,9 @@ import {
 import { AUX_ID, AuxButtonStore, CustomCommandStore, CustomOEMButtonStore } from "../../../Storage";
 import { DefaultCommandValue, DefaultCommandValueEnglish, MAX_CUSTOM_CMD_SEQUENCE_LENGTH } from "../../../helper/Constants";
 import { CommandInput, CommandOutput } from "../../../helper/Types";
-import { useBleCommand } from "../../../Providers/BleCommandProvider";
-import { useBleConnection } from "../../../Providers/BleConnectionProvider";
-import { useBleMonitor } from "../../../Providers/BleMonitorProvider";
+import { useClassicCommand } from "../../../Providers/ClassicCommandProvider";
+import { useClassicConnection } from "../../../Providers/ClassicConnectionProvider";
+import { useClassicMonitor } from "../../../Providers/ClassicMonitorProvider";
 
 
 export enum ModifyType {
@@ -49,9 +49,9 @@ type CommandChangeData =
 export function ModifyView({ type, commandName, onDiscard, onSave }: IModifyViewProps) {
   const { colorTheme, theme } = useColorTheme();
   const insets = useSafeAreaInsets();
-  const { updateOEMButtonPresets, setAuxButton } = useBleCommand();
-  const { setAux1Action, setAux2Action } = useBleMonitor();
-  const { isConnected } = useBleConnection();
+  const { updateOEMButtonPresets, setAuxButton } = useClassicCommand();
+  const { setAux1Action, setAux2Action } = useClassicMonitor();
+  const { isConnected } = useClassicConnection();
   const route = useRoute();
   //@ts-ignore
   const { back } = route.params;

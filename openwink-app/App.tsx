@@ -12,9 +12,9 @@ import { useCallback, useEffect, useState } from 'react';
 import { Platform, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { BleCommandProvider } from './Providers/BleCommandProvider';
-import { BleMonitorProvider } from './Providers/BleMonitorProvider';
-import { BleConnectionProvider } from './Providers/BleConnectionProvider';
+import { ClassicCommandProvider } from './Providers/ClassicCommandProvider';
+import { ClassicMonitorProvider } from './Providers/ClassicMonitorProvider';
+import { ClassicConnectionProvider } from './Providers/ClassicConnectionProvider';
 import { ThemeProvider } from './Providers/ThemeProvider';
 import { AppNavigator } from './Navigation';
 import { OTAUpdateProvider } from './Providers/OTAUpdateProvider';
@@ -62,9 +62,9 @@ export default function App() {
       <View style={{ flex: 1, backgroundColor: splashBackgroundByTheme[initialThemeName] }}>
         {loaded && (
           <NavigationContainer>
-            <BleMonitorProvider>
-              <BleConnectionProvider>
-                <BleCommandProvider>
+            <ClassicMonitorProvider>
+              <ClassicConnectionProvider>
+                <ClassicCommandProvider>
                   <OTAUpdateProvider>
                     <ThemeProvider>
                       <GestureHandlerRootView style={{ flex: 1 }}>
@@ -74,9 +74,9 @@ export default function App() {
                       </GestureHandlerRootView>
                     </ThemeProvider>
                   </OTAUpdateProvider>
-                </BleCommandProvider>
-              </BleConnectionProvider>
-            </BleMonitorProvider>
+                </ClassicCommandProvider>
+              </ClassicConnectionProvider>
+            </ClassicMonitorProvider>
           </NavigationContainer>
         )}
         {isIOS && !splashHidden && (

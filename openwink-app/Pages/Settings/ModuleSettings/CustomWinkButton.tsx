@@ -11,10 +11,10 @@ import { countToEnglish, buttonBehaviorMap, BehaviorEnum } from "../../../helper
 import { sleep } from "../../../helper/Functions";
 import { TooltipHeader, HeaderWithBackButton, CustomButtonActionModal, SettingsToolbar, UnsavedChangesModal } from "../../../Components";
 import { useColorTheme } from "../../../hooks/useColorTheme";
-import { useBleCommand } from "../../../Providers/BleCommandProvider";
-import { useBleConnection } from "../../../Providers/BleConnectionProvider";
+import { useClassicCommand } from "../../../Providers/ClassicCommandProvider";
+import { useClassicConnection } from "../../../Providers/ClassicConnectionProvider";
 import Tooltip from "react-native-walkthrough-tooltip";
-import { useBleMonitor } from "../../../Providers/BleMonitorProvider";
+import { useClassicMonitor } from "../../../Providers/ClassicMonitorProvider";
 
 const MIN = 100;
 const MAX = 750;
@@ -30,13 +30,13 @@ export function CustomWinkButton() {
     setOEMButtonHeadlightBypass,
     updateButtonDelay,
     updateOEMButtonPresets
-  } = useBleCommand();
+  } = useClassicCommand();
 
   const {
     buttonDelay,
     headlightBypass,
     oemCustomButtonEnabled,
-  } = useBleMonitor();
+  } = useClassicMonitor();
 
   const navigation = useNavigation();
   const route = useRoute();
@@ -63,7 +63,7 @@ export function CustomWinkButton() {
     setMin(Math.min(MAX, buttonDelay));
   }, [buttonDelay]);
 
-  const { isConnected } = useBleConnection();
+  const { isConnected } = useClassicConnection();
   // const isConnected = true;
 
   const checkActionsDiffer = useCallback(() => {

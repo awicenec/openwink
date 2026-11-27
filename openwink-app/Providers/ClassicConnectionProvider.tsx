@@ -19,12 +19,12 @@ import {
   FirmwareStore,
 } from "../Storage";
 import { getDevicePasskey, sleep } from "../helper/Functions";
-import { useBleMonitor } from "./BleMonitorProvider";
+import { useClassicMonitor } from "./ClassicMonitorProvider";
 import DeviceInfo from "react-native-device-info";
 import { DeviceUUIDStore } from "../Storage/DeviceUUIDStore";
 import { OTA } from "../helper/Handlers/OTA";
 
-export type BleConnectionContextType = {
+export type ClassicConnectionContextType = {
   device: ClassicDevice | null;
   manager: ClassicManager;
   mac: string;
@@ -42,33 +42,33 @@ export type BleConnectionContextType = {
   refreshConnection: () => Promise<void>;
 };
 
-export const BleConnectionContext =
-  createContext<BleConnectionContextType | null>(null);
+export const ClassicConnectionContext =
+  createContext<ClassicConnectionContextType | null>(null);
 
-export const useBleConnection = () => {
-  const context = useContext(BleConnectionContext);
+export const useClassicConnection = () => {
+  const context = useContext(ClassicConnectionContext);
   if (!context) {
     throw new Error(
-      "useBleConnection must be used within BleConnectionProvider",
+      "useClassicConnection must be used within ClassicConnectionProvider",
     );
   }
   return context;
 };
 
-const createBleManager = (): ClassicManager => {
+const createClassicManager = (): ClassicManager => {
   return new ClassicManager();
 };
 
-export const BleConnectionProvider: React.FC<{ children: React.ReactNode }> = ({
+export const ClassicConnectionProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
-  const manager = useMemo(() => createBleManager(), []);
+  const manager = useMemo(() => createClassicManager(), []);
   const {
     startMonitoring,
     stopMonitoring,
     readInitialValues,
     writeInitialSettings,
-  } = useBleMonitor();
+  } = useClassicMonitor();
 
   const [device, setDevice] = useState<ClassicDevice | null>(null);
   const [mac, setMac] = useState("");
@@ -585,7 +585,7 @@ export const BleConnectionProvider: React.FC<{ children: React.ReactNode }> = ({
     scanForModuleRef.current = scanForModule;
   }, [scanForModule]);
 
-  const value: BleConnectionContextType = {
+  const value: ClassicConnectionContextType = {
     device,
     manager,
     mac,
@@ -604,8 +604,8 @@ export const BleConnectionProvider: React.FC<{ children: React.ReactNode }> = ({
   };
 
   return (
-    <BleConnectionContext.Provider value={value}>
+    <ClassicConnectionContext.Provider value={value}>
       {children}
-    </BleConnectionContext.Provider>
+    </ClassicConnectionContext.Provider>
   );
 };

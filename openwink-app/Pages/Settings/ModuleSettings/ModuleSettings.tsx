@@ -22,10 +22,10 @@ import {
 } from "../../../Storage";
 import { ConfirmationModal, LongButton, HeaderWithBackButton } from "../../../Components";
 import { useColorTheme } from "../../../hooks/useColorTheme";
-import { useBleConnection } from "../../../Providers/BleConnectionProvider";
-import { useBleCommand } from "../../../Providers/BleCommandProvider";
+import { useClassicConnection } from "../../../Providers/ClassicConnectionProvider";
+import { useClassicCommand } from "../../../Providers/ClassicCommandProvider";
 import Tooltip from "react-native-walkthrough-tooltip";
-import { useBleMonitor } from "../../../Providers/BleMonitorProvider";
+import { useClassicMonitor } from "../../../Providers/ClassicMonitorProvider";
 import Storage from "../../../Storage/Storage";
 
 const moduleSettingsData: Array<{
@@ -74,19 +74,19 @@ export function ModuleSettings() {
     scanForModule,
     setAutoConnect,
     unpair,
-  } = useBleConnection();
+  } = useClassicConnection();
 
   const {
     leftRightSwapped,
     setFirmwareVersion,
     refreshMonitorStatus,
-  } = useBleMonitor();
+  } = useClassicMonitor();
 
   const {
     enterDeepSleep,
     resetModule,
     swapLeftRight,
-  } = useBleCommand();
+  } = useClassicCommand();
 
   const route = useRoute();
   //@ts-ignore

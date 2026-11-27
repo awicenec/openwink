@@ -18,8 +18,8 @@ import {
 import { AutoConnectStore, AUX_SWITCH_TYPE, CustomCommandStore, CustomOEMButtonStore, CustomWaveStore, FirmwareStore, HeadlightOrientationStore, ORIENTATION, ThemeStore } from "../../Storage";
 import { ButtonBehaviors, CommandOutput, CustomButtonAction, Presses } from "../../helper/Types";
 import { useColorTheme } from "../../hooks/useColorTheme";
-import { useBleMonitor } from "../../Providers/BleMonitorProvider";
-import { useBleConnection } from "../../Providers/BleConnectionProvider";
+import { useClassicMonitor } from "../../Providers/ClassicMonitorProvider";
+import { useClassicConnection } from "../../Providers/ClassicConnectionProvider";
 
 export function Information() {
 
@@ -32,7 +32,7 @@ export function Information() {
     mac,
     isConnected,
 
-  } = useBleConnection();
+  } = useClassicConnection();
 
   const {
     firmwareVersion,
@@ -52,7 +52,7 @@ export function Information() {
     aux2Loop,
     aux2Type,
     auxiliaryButtonsEnabled,
-  } = useBleMonitor();
+  } = useClassicMonitor();
 
   const bottomSheetRef = useRef<BottomSheet>(null);
   const [displayedCommand, setDisplayedCommand] = useState(null as CommandOutput | null);
