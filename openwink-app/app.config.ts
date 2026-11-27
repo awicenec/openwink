@@ -66,6 +66,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     favicon: "./assets/favicon.png"
   },
   plugins: [
+    "expo-sharing",
+    "expo-splash-screen"
     "expo-font",
     "./Plugins/WithJavaCompilerCompat",
     [
