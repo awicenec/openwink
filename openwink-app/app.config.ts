@@ -15,8 +15,10 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   name: variant === "development" ? "OpenWink Development" : "OpenWink",
   slug: process.env.EXPO_SLUG ?? "wink",
   version: "2.2.0",
-  runtimeVersion: "2.2.0",
-  updates: {
+  runtimeVersion: variant === "development" ? undefined : "2.2.0",
+  updates: variant === "development" ? {
+    enabled: false,
+  } : {
     enabled: true,
     checkAutomatically: "NEVER",
     url: `${UPDATE_SERVER_BASE}/.netlify/functions/api/update/app/manifest`,
