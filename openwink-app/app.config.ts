@@ -67,7 +67,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   },
   plugins: [
     "expo-sharing",
-    "expo-splash-screen"
+    "expo-splash-screen",
     "expo-font",
     "./Plugins/WithJavaCompilerCompat",
     [
