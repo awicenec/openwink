@@ -22,11 +22,20 @@ export class ClassicDevice {
   private readonly pendingReads = new Map<string, Array<(value: ClassicCharacteristic) => void>>();
   private readonly dataSubscription: BluetoothEventSubscription;
   private receiveBuffer = "";
+  private greetingReceived = false;
+  private greetingPromise: Promise<void>;
+  private greetingResolve: (() => void) | null = null;
 
   public constructor(device: BluetoothDevice) {
     this.device = device;
     this.id = device.address;
     this.name = device.name;
+    
+    // Setup greeting promise to wait for MCU greeting
+    this.greetingPromise = new Promise((resolve) => {
+      this.greetingResolve = resolve;
+    });
+    
     this.dataSubscription = device.onDataReceived((event: BluetoothDeviceReadEvent) => {
       this.receiveBuffer += event.data;
       const frames = this.receiveBuffer.split("\n");
@@ -37,6 +46,18 @@ export class ClassicDevice {
 
   private handleFrame(frame: string): void {
     const [kind, characteristic, value = ""] = frame.split(FRAME_SEPARATOR);
+    
+    // Handle MCU greeting to establish connection
+    if (!this.greetingReceived && characteristic === "READY") {
+      console.log("[Classic] Received MCU greeting");
+      this.greetingReceived = true;
+      if (this.greetingResolve) {
+        this.greetingResolve();
+        this.greetingResolve = null;
+      }
+      return;
+    }
+    
     if (kind !== "N" && kind !== "V") return;
 
     const result = { value };
@@ -46,6 +67,15 @@ export class ClassicDevice {
     }
 
     this.listeners.get(characteristic)?.forEach((listener) => listener(null, result));
+  }
+  
+  public async waitForGreeting(timeoutMs: number = 5000): Promise<void> {
+    return Promise.race([
+      this.greetingPromise,
+      new Promise<void>((_, reject) => 
+        setTimeout(() => reject(new Error("MCU greeting timeout")), timeoutMs)
+      )
+    ]);
   }
 
   private async writeFrame(
@@ -127,8 +157,16 @@ export class ClassicManager {
   }
 
   public async connectToDevice(deviceId: string): Promise<ClassicDevice> {
+    console.log(`[Classic] Connecting to device ${deviceId}...`);
     const device = await RNBluetoothClassic.connectToDevice(deviceId);
-    return new ClassicDevice(device);
+    const classicDevice = new ClassicDevice(device);
+    
+    // Wait for MCU greeting to ensure connection is properly established
+    console.log(`[Classic] Waiting for MCU greeting...`);
+    await classicDevice.waitForGreeting(5000);
+    console.log(`[Classic] MCU greeting received, connection established`);
+    
+    return classicDevice;
   }
 
   public startDeviceScan(
