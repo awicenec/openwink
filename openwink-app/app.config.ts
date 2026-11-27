@@ -26,7 +26,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     },
     codeSigningCertificate: "./certs/certificate.pem",
     codeSigningMetadata: {
-      keyid: "openwink",
+      keyid: "main",
       alg: "rsa-v1_5-sha256",
     },
   },
@@ -87,35 +87,39 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       }
     ],
     "./Plugins/WithDynamicSplashTheme",
-    [
-      "./Plugins/WithDynamicAppIconSafe",
-      {
-        white: {
-          ios: "./assets/icon_crystal_white.png",
-          android: "./assets/icon_crystal_white_android.png"
-        },
-        black: {
-          ios: "./assets/icon_burgundy.png",
-          android: "./assets/icon_burgundy_android.png"
-        },
-        red: {
-          ios: "./assets/icon_classic_red.png",
-          android: "./assets/icon_classic_red_android.png"
-        },
-        yellow: {
-          ios: "./assets/icon_sunburst_yellow.png",
-          android: "./assets/icon_sunburst_yellow_android.png"
-        },
-        blue: {
-          ios: "./assets/icon_marina_blue.png",
-          android: "./assets/icon_marina_blue_android.png"
-        },
-        green: {
-          ios: "./assets/icon_british_racing_green.png",
-          android: "./assets/icon_british_racing_green_android.png"
-        }
-      }
-    ],
+    ...(variant === "production"
+      ? [
+        [
+          "@howincodes/expo-dynamic-app-icon",
+          {
+            white: {
+              ios: "./assets/icon_crystal_white.png",
+              android: "./assets/icon_crystal_white_android.png"
+            },
+            black: {
+              ios: "./assets/icon_burgundy.png",
+              android: "./assets/icon_burgundy_android.png"
+            },
+            red: {
+              ios: "./assets/icon_classic_red.png",
+              android: "./assets/icon_classic_red_android.png"
+            },
+            yellow: {
+              ios: "./assets/icon_sunburst_yellow.png",
+              android: "./assets/icon_sunburst_yellow_android.png"
+            },
+            blue: {
+              ios: "./assets/icon_marina_blue.png",
+              android: "./assets/icon_marina_blue_android.png"
+            },
+            green: {
+              ios: "./assets/icon_british_racing_green.png",
+              android: "./assets/icon_british_racing_green_android.png"
+            }
+          }
+        ]
+      ]
+      : []),
     ...(variant === "development"
       ? [
         [
@@ -127,7 +131,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       ]
       : []),
   ],
-  owner: process.env.EXPO_OWNER ?? "wici",
+  owner: process.env.EXPO_OWNER ?? "awici",
   extra: {
     eas: {
       projectId: process.env.EXPO_PROJECT_ID ?? "cb18afe4-3783-4fa3-bc10-1edf604c7c49"
