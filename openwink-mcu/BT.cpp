@@ -25,6 +25,7 @@ bool BT::deviceConnected = false;
 bool BT::initialized = false;
 String BT::receiveBuffer;
 BluetoothSerial SerialBT;
+static bool wasConnected = false;  // Track connection state changes
 
 AuthState auth_status = WAIT_CLAIM;
 uint32_t authTimer = 0;
@@ -84,9 +85,28 @@ void BT::start() {
 
 void BT::loop() {
   if (!SerialBT.hasClient()) {
-    deviceConnected = false;
+    if (wasConnected) {
+      // Client disconnected
+      Serial.println("[BT] Client disconnected");
+      deviceConnected = false;
+      wasConnected = false;
+      auth_status = WAIT_CLAIM;
+      authTimer = 0;
+    }
     return;
   }
+  
+  // Client is connected
+  if (!wasConnected) {
+    // New client just connected - send greeting to ensure socket has data
+    Serial.println("[BT] New client connected, sending greeting...");
+    wasConnected = true;
+    deviceConnected = true;
+    // Send a small greeting to wake up the socket
+    SerialBT.print("N|READY|MQ==\n");
+    return;  // Skip processing this frame, give client time to initialize
+  }
+  
   deviceConnected = true;
   while (SerialBT.available()) {
     const char character = static_cast<char>(SerialBT.read());

@@ -242,7 +242,7 @@ export const ClassicConnectionProvider: React.FC<{ children: React.ReactNode }> 
           await writeInitialSettings(connection);
         } catch (error) {
           console.warn(
-            "[BLE] Non-critical write failed during initial settings:",
+            "[Classic] Non-critical write failed during initial settings:",
             error,
           );
         }

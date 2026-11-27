@@ -438,7 +438,7 @@ export const ClassicMonitorProvider: React.FC<{ children: React.ReactNode }> = (
       try {
         await fn();
       } catch (error) {
-        console.warn(`[BLE] Failed to sync ${label}:`, error);
+        console.warn(`[Classic] Failed to sync ${label}:`, error);
       }
     };
 
@@ -771,7 +771,7 @@ export const ClassicMonitorProvider: React.FC<{ children: React.ReactNode }> = (
           parseAndSetHeadlightStatus(initStatus.value);
         }
       } catch (error) {
-        console.warn("[BLE] Non-critical read failed for HEADLIGHT_STATUS:", error);
+        console.warn("[Classic] Non-critical read failed for HEADLIGHT_STATUS:", error);
       }
 
       // Read FIRMWARE_VERSION (3-byte [major, minor, patch])
@@ -788,7 +788,7 @@ export const ClassicMonitorProvider: React.FC<{ children: React.ReactNode }> = (
         }
       } catch (error) {
         console.warn(
-          "[BLE] Non-critical read failed for FIRMWARE_VERSION:",
+          "[Classic] Non-critical read failed for FIRMWARE_VERSION:",
           error,
         );
       }
@@ -807,7 +807,7 @@ export const ClassicMonitorProvider: React.FC<{ children: React.ReactNode }> = (
         }
       } catch (error) {
         console.warn(
-          "[BLE] Non-critical read failed for SOFTWARE_STATUS:",
+          "[Classic] Non-critical read failed for SOFTWARE_STATUS:",
           error,
         );
       }
